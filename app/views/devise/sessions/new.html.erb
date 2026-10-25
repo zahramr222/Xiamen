@@ -107,6 +107,8 @@
 
       <% end %>
 
+      <% unless temporary_captcha_bypass? %>
+
       <div class="login-captcha">
         <div
           class="cf-turnstile"
@@ -119,6 +121,8 @@
             '1x00000000000000000000AA' %>"
         ></div>
       </div>
+
+      <% end %>
 
 
       <%# SUBMIT %>

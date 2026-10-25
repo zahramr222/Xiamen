@@ -2,10 +2,16 @@ require "net/http"
 require "json"
 
 class Users::SessionsController < Devise::SessionsController
-  before_action :verify_turnstile, only: :create
+  before_action :verify_turnstile,
+              only: :create,
+              unless: :temporary_captcha_bypass?
 
   private
 
+  def temporary_captcha_bypass?
+  ENV["TEMP_CAPTCHA_BYPASS"] == "1" &&
+    Time.current < Time.utc(2026, 10, 28, 0, 0)
+  end
   def verify_turnstile
     token = params["cf-turnstile-response"]
 

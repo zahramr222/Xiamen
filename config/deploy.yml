@@ -38,9 +38,10 @@ registry:
 
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 env:
+  clear:
+    TEMP_CAPTCHA_BYPASS: "1"
   secret:
     - RAILS_MASTER_KEY
-    - DB_PASSWORD
 
   clear:
     SOLID_QUEUE_IN_PUMA: true
