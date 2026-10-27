@@ -35,7 +35,7 @@
     nav_items << {
       id: "packing",
       label: "Packing"
-    } if @grade.packings.present? || @grade.packing_options.present?
+    } if @grade.packings.exists?
   %>
 
   <%= render "shared/left_sidebar",
@@ -264,8 +264,7 @@
       PACKING
   =================================================== %>
 
-  <% if @grade.packings.present? || @grade.packing_options.present? %>
-
+<% if @grade.packings.exists? || @grade.try(:packing_options).present? %>
     <section class="product-packings" id="packing">
 
       <div class="product-packings-header">
@@ -365,8 +364,7 @@
             FALLBACK PACKING OPTIONS
         =============================== %>
 
-        <% elsif @grade.packing_options.present? %>
-
+          <% elsif @grade.try(:packing_options).present? %>
           <% @grade.packing_options.each do |packing| %>
 
             <article class="product-packing-card">
