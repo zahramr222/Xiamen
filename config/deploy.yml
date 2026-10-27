@@ -11,6 +11,8 @@ servers:
 proxy:
   host: 37.221.21.211
   ssl: false
+  run:
+    publish: false
 
 # GitHub Container Registry
 registry:
