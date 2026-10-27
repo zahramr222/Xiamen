@@ -55,7 +55,9 @@
       <div class="product-show-info">
         <div class="product-show-info-content">
           <h2>About <%= @product.name %></h2>
-          <p><%= @product.try(:description) || "Premium quality #{@product.name} for industrial applications." %></p>
+          <% if @product.content.present? %>
+            <%= simple_format(@product.content) %>
+          <% end %>
           <% if @product.try(:specifications).present? %>
             <div class="product-show-specs">
               <h3>Specifications</h3>
