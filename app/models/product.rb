@@ -14,6 +14,15 @@ class Product < ApplicationRecord
 
   has_one_attached :image
 
+  # Only a single grade with the same display name belongs on the product page.
+  def single_named_grade
+    candidates = grades.limit(2).to_a
+    return nil unless candidates.one?
+
+    grade = candidates.first
+    grade if grade.name.to_s.squish.casecmp?(name.to_s.squish)
+  end
+
   private
 
   def normalize_slug

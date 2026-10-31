@@ -36,6 +36,11 @@ get "/up" => proc { [ 200, { "Content-Type" => "text/plain" }, [ "OK" ] ] }
 
   resources :specifications
   resources :packings
+  # Product-scoped public URLs. Keep legacy resource routes as fallbacks.
+  # Specific packing route must come before the generic grade route.
+  get "/products/:product_id/packings/:id", to: "product_packings#show", as: :product_packing
+  get "/products/:product_id/:id", to: "grades#show", as: :product_grade
+
   resources :grades
   resources :posts
   resources :tags

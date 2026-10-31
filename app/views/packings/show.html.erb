@@ -2,7 +2,7 @@
     BREADCRUMBS
 ===================================================== %>
 
-<% @breadcrumbs = [
+<% @breadcrumbs ||= [
   { label: "Packings", path: packings_path },
   { label: @packing.name }
 ] %>

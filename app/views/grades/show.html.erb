@@ -148,37 +148,7 @@
       SPECIFICATIONS
   =================================================== %>
 
-  <% if @grade.specifications.present? %>
-
-    <section class="grade-section" id="specification">
-
-      <div class="product-features-header">
-
-        <span class="section-label">
-          <span class="section-label-line"></span>
-          TECHNICAL DATA
-        </span>
-
-        <h2>
-          Technical <span>Specifications</span>
-        </h2>
-
-      </div>
-
-
-      <% @grade.specifications.each do |spec| %>
-
-        <% if spec.content.present? %>
-
-          <%= safe_content_html(spec.content) %>
-
-        <% end %>
-
-      <% end %>
-
-    </section>
-
-  <% end %>
+  <%= render "shared/grade_specifications", grade: @grade %>
 
 
   <%# ===================================================

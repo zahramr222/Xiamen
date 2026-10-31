@@ -25,8 +25,16 @@ xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
   end
 
   @grades.each do |grade|
+    product = grade.product
+
+    # A single grade named after its product is represented by the product URL.
+    next if product && product.single_named_grade&.id == grade.id
+
+    # Use the public nested URL for associated grades; keep unattached grades accessible.
+    path = product ? product_grade_path(product, grade) : grade_path(grade)
+
     xml.url do
-      xml.loc "#{base_url}#{grade_path(grade)}"
+      xml.loc "#{base_url}#{path}"
       xml.lastmod grade.updated_at.iso8601
     end
   end

@@ -33,18 +33,36 @@
     end
 
     def show
-      if params[:id].to_s != @grade.slug.to_s
-        return redirect_to grade_path(@grade), status: :moved_permanently
+      if params[:product_id].present?
+        requested_product = Product.friendly.find(params[:product_id])
+        raise ActiveRecord::RecordNotFound unless @grade.product_id == requested_product.id
       end
+
+      # Canonical: same-name single grade -> product page;
+      # other associated grades -> nested public URL;
+      # orphan grades -> original /grades/:id route.
+      canonical_path =
+        if @grade.product&.single_named_grade&.id == @grade.id
+          product_path(@grade.product)
+        elsif @grade.product
+          product_grade_path(@grade.product, @grade)
+        else
+          grade_path(@grade)
+        end
+
+      return redirect_to canonical_path, status: :moved_permanently if request.path != canonical_path
 
       set_record_meta_tags(@grade)
 
       @product = @grade.product
 
-      @breadcrumbs = [
-        { label: "Grades", path: grades_path },
-        { label: @grade.name }
-      ]
+      @breadcrumbs = [{ label: "Products", path: products_path }]
+      if @product
+        @breadcrumbs << { label: @product.name, path: product_path(@product) }
+      else
+        @breadcrumbs << { label: "Grades", path: grades_path }
+      end
+      @breadcrumbs << { label: @grade.name }
     end
 
     def new
@@ -89,23 +107,10 @@
     def set_grade
       @grade = Grade.friendly.find(params[:id])
     rescue ActiveRecord::RecordNotFound
-      normalized_slug = params[:id].to_s.parameterize
-
-      @grade = Grade.find_by(slug: normalized_slug)
-
-      if @grade
-        redirect_to grade_path(@grade), status: :moved_permanently
-      elsif params[:id].to_s.match?(/\A\d+\z/)
-        @grade = Grade.find_by(id: params[:id])
-
-        if @grade
-          redirect_to grade_path(@grade), status: :moved_permanently
-        else
-          raise ActiveRecord::RecordNotFound
-        end
-      else
-        raise ActiveRecord::RecordNotFound
-      end
+      # Resolve legacy numeric IDs or normalized slugs before canonicalizing in #show.
+      @grade = Grade.find_by(slug: params[:id].to_s.parameterize)
+      @grade ||= Grade.find_by(id: params[:id]) if params[:id].to_s.match?(/\A\d+\z/)
+      raise ActiveRecord::RecordNotFound unless @grade
     end
 
     def grade_params

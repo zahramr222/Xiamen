@@ -51,6 +51,7 @@
   set_record_meta_tags(@product)
 
   @grades = @product.grades
+  @single_named_grade = @product.single_named_grade
 
   @packings =
     if @grades.any?

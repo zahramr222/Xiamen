@@ -11,7 +11,8 @@
     <% 
       nav_items = []
       nav_items << { id: "about", label: "About" } 
-      nav_items << { id: "grades", label: "Grades" } if @grades.present?
+      nav_items << { id: "grades", label: "Grades" } if @grades.present? && @single_named_grade.nil?
+      nav_items << { id: "specification", label: "Specifications" } if @single_named_grade&.specifications&.any?
       nav_items << { id: "packings", label: "Packings" } if @packings.present?
     %>
     
@@ -38,7 +39,11 @@
           <span><%= @product.name %></span>
         </h1>
         <p class="product-show-subtitle">
-    Explore our comprehensive range of <%= @product.name.downcase %> grades, designed to meet specific industry requirements and standards.
+    <% if @single_named_grade %>
+      Explore <%= @product.name %> applications and technical specifications.
+    <% else %>
+      Explore our comprehensive range of <%= @product.name.downcase %> grades, designed to meet specific industry requirements and standards.
+    <% end %>
   </p>
       </div>
     </header>
@@ -58,16 +63,6 @@
           <% if @product.content.present? %>
             <%= simple_format(@product.content) %>
           <% end %>
-          <% if @product.try(:specifications).present? %>
-            <div class="product-show-specs">
-              <h3>Specifications</h3>
-              <ul>
-                <% @product.specifications.each do |key, value| %>
-                  <li><strong><%= key %>:</strong> <%= value %></li>
-                <% end %>
-              </ul>
-            </div>
-          <% end %>
           <% if @product.try(:supply_capacity).present? %>
             <div class="product-show-supply">
               <span class="supply-badge">Supply Capacity: <%= @product.supply_capacity %> MT / Month</span>
@@ -78,6 +73,11 @@
       </div>
     </div>
 
+    <% if @single_named_grade&.specifications&.any? %>
+      <%= render "shared/grade_specifications", grade: @single_named_grade %>
+    <% end %>
+
+    <% unless @single_named_grade %>
     <!-- Product Stats -->
     <div class="product-stats">
       <div class="product-stat-item">
@@ -111,7 +111,7 @@
       <div class="product-grades-grid">
         <% if @product.grades.present? %>
           <% @product.grades.each do |grade| %>
-            <%= link_to grade_path(grade), class: "product-grade-card" do %>
+            <%= link_to product_grade_path(@product, grade), class: "product-grade-card" do %>
               <div class="product-grade-image-wrapper">
                 <% if grade.image.attached? %>
                   <%= image_tag grade.image, alt: grade.name, class: "product-grade-image" %>
@@ -147,6 +147,7 @@
         <% end %>
       </div>
     </section>
+    <% end %>
 
     <!-- Features Section -->
     <section class="product-features">
@@ -229,13 +230,15 @@
                 <div class="product-packing-grades">
                   <span>Used in:</span>
                   <% packing.grades.where(id: @grades.pluck(:id)).each do |grade| %>
-                    <%= link_to grade.name, grade_path(grade), class: "product-packing-grade-tag" %>
+                    <%= link_to grade.name,
+                      (grade.id == @single_named_grade&.id ? product_path(@product) : product_grade_path(@product, grade)),
+                      class: "product-packing-grade-tag" %>
                   <% end %>
                 </div>
                 
                 <!-- View Packing Link -->
                 <div class="product-packing-actions">
-                  <%= link_to packing_path(packing), class: "product-packing-link" do %>
+                  <%= link_to product_packing_path(@product, packing), class: "product-packing-link" do %>
                     <i class="fa-solid fa-box"></i>
                     View Packing Details
                     <i class="fa-solid fa-arrow-right"></i>
@@ -278,6 +281,7 @@
         const sections = [
           document.getElementById("about"),
           document.getElementById("grades"),
+          document.getElementById("specification"),
           document.getElementById("packings")
         ];
 
