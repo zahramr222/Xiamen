@@ -5280,6 +5280,7 @@ button, input, textarea {
   max-width: 600px;
   text-align: left;
 }
+
 /* =====================================================
    CONTACT SECTION - FIXED
 ===================================================== */
@@ -16453,4 +16454,89 @@ th {
   .admin-form-submit {
     width: 100%;
   }
+}
+
+/* =========================================================
+   specification
+========================================================= */
+
+.gs-spec {
+  --gs-navy: #17345c;
+  --gs-gold: #a08148;
+  --gs-border: #e2e6ed;
+  font-family: inherit;
+  width: 100%;
+  color: #243650;
+}
+
+.gs-spec * {
+  box-sizing: border-box;
+}
+
+.gs-spec .gs-spec-intro {
+  font-size: 14px;
+  color: #68758a;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.gs-spec .gs-spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--gs-border);
+  border-radius: 10px;
+}
+
+.gs-spec table {
+  width: 100%;
+  min-width: 610px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+  font-size: 13px;
+}
+
+.gs-spec th,
+.gs-spec td {
+  text-align: left;
+  padding: 14px 12px;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.gs-spec thead th {
+  background: var(--gs-navy);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid var(--gs-gold);
+}
+
+.gs-spec tbody td {
+  border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-spec tbody tr:nth-child(even) {
+  background: #f6f8fb;
+}
+
+.gs-spec tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gs-spec .gs-value {
+  color: var(--gs-navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gs-spec .gs-spec-note {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--gs-gold);
+  background: #f8f9fb;
+  border-radius: 0 8px 8px 0;
+  color: #647087;
+  font-size: 12px;
+  line-height: 1.8;
 }
