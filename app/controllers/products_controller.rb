@@ -94,7 +94,7 @@ end
   { label: "Bitumen" }
   ]
 
-  page_title = "Bitumen Supplier & Exporter | Buy Bitumen | Global Synergy"
+  page_title = "Bitumen Supplier & Exporter | Buy Bitumen"
 
   page_description =
   "Buy high-quality bitumen from Global Synergy, a reliable international bitumen supplier offering penetration, oxidized, cutback and emulsion bitumen at competitive prices."

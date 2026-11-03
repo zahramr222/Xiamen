@@ -74,6 +74,10 @@ def set_record_meta_tags(record)
     record_name
   end
 
+  # Normalize stored titles so the global site name is not repeated.
+  meta_title = meta_title.sub(/\s*\|\s*Global Synergy\s*\z/i, "").strip
+  full_title = "#{meta_title} | Global Synergy"
+
   meta_description =
   if record.respond_to?(:meta_description) && record.meta_description.present?
     record.meta_description
@@ -94,7 +98,7 @@ def set_record_meta_tags(record)
     canonical: page_url,
 
     og: {
-      title: "#{meta_title} | Global Synergy",
+      title: full_title,
       description: meta_description,
       type: "website",
       url: page_url,
@@ -104,7 +108,7 @@ def set_record_meta_tags(record)
 
     twitter: {
       card: "summary_large_image",
-      title: "#{meta_title} | Global Synergy",
+      title: full_title,
       description: meta_description,
       image: image_url
     }
