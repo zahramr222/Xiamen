@@ -12,14 +12,16 @@
   <% end %>
   
   <!-- 2. Other 5 Products -->
-  <% product_names = ["Slack Wax", "Footsoil", "Paraffin Wax", "Base Oil", "RPO"] %>
-  <% @products.select { |p| product_names.include?(p.name) }.each do |product| %>
+  <% product_names = ["Paraffin Wax", "Base Oil", "RPO", "Slack Wax", "Foots Oil"] %>
+  <% product_names.each do |name| %>
+    <% product = @products.find { |p| p.name == name } %>
+    <% next unless product %>
     <%= link_to product_path(product), class: "product-item" do %>
       <div class="product-icon">
         <% 
           icon_class = case product.name
           when "Slack Wax" then "fa-solid fa-layer-group"
-          when "Footsoil" then "fa-solid fa-droplet"
+          when "Foots Oil" then "fa-solid fa-droplet"
           when "Paraffin Wax" then "fa-solid fa-cube"
           when "Base Oil" then "fa-solid fa-oil-can"
           when "RPO" then "fa-solid fa-flask"

@@ -188,7 +188,7 @@
 
 
                 <!-- FOOTS OIL -->
-                <%= link_to (Product.find_by(name: "Footsoil")&.then { |product| product_path(product) } || products_path),
+                <%= link_to (Product.find_by(name: "Foots Oil")&.then { |product| product_path(product) } || products_path),
                 class: "product-menu-item" do %>
                 <span>Foots Oil</span>
                 <i class="fa-solid fa-arrow-right"></i>
@@ -499,7 +499,7 @@ class: "header-logout-btn",
 
 
           <!-- FOOTS OIL -->
-          <%= link_to (Product.find_by(name: "Footsoil")&.then { |product| product_path(product) } || products_path),
+          <%= link_to (Product.find_by(name: "Foots Oil")&.then { |product| product_path(product) } || products_path),
           class: "product-menu-item" do %>
           <span>Foots Oil</span>
           <i class="fa-solid fa-arrow-right"></i>

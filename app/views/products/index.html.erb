@@ -147,9 +147,9 @@
           </div>
 
 
-          <% if @paraffin_wax.present? %>
+          <% if (paraffin = Product.find_by(name: "Paraffin Wax")).present? %>
 
-            <%= link_to product_path(@paraffin_wax),
+            <%= link_to product_path(paraffin),
                 class: "other-product-link" do %>
 
               Explore Paraffin Wax
@@ -215,14 +215,14 @@
         <i class="fa-solid fa-droplet"></i>
       </div>
 
-      <h3>Footsoil</h3>
+      <h3>Foots Oil</h3>
 
       <p>
-        Premium footsoil for international supply with reliable quality
+        Premium Foots Oil for international supply with reliable quality
         and efficient delivery.
       </p>
 
-      <%= link_to (Product.find_by(name: "Footsoil")&.then { |product| product_path(product) } || products_path),
+      <%= link_to (Product.find_by(name: "Foots Oil")&.then { |product| product_path(product) } || products_path),
       class: "other-product-link" do %>
 
         Learn More

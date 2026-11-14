@@ -8,9 +8,16 @@ class HomeController < ApplicationController
                     .order(updated_at: :desc)
                     .limit(2)
 
-    @products = Product.where(
-  name: [ "Slack Wax", "Footsoil", "Paraffin Wax", "Base Oil", "RPO" ]
-)
+    product_names = [
+      "Paraffin Wax",
+      "Base Oil",
+      "RPO",
+      "Slack Wax",
+      "Foots Oil"
+    ]
+
+    products_by_name = Product.where(name: product_names).index_by(&:name)
+    @products = product_names.filter_map { |name| products_by_name[name] }
 
     home_description =
       "Global Synergy is a trusted bitumen supplier and exporter offering high-quality bitumen, slack wax, paraffin wax and petroleum products with competitive prices and reliable worldwide supply."
