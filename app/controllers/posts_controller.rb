@@ -181,51 +181,67 @@ class PostsController < ApplicationController
   end
 
   def find_related_posts(post, limit: 3)
-    # Get all posts except current
-    all_posts = Post.where.not(id: post.id)
+    generic_tags = %w[
+      articles applications reports news
+      industry products petroleum
+      market markets industrial
+    ]
 
-    # Get current post's tags
-    post_tags = post.tags.pluck(:name).map(&:downcase)
-    post_words = post.title.downcase.split + (post.summery || "").downcase.split
+    stop_words = %w[
+      the and for with from into about
+      this that are was were has have
+      oil oils global market markets
+      report reports guide overview
+      industry industrial
+    ]
 
-    # Calculate relevance score for each post
-    scored_posts = all_posts.map do |other_post|
-      score = 0
-
-      # 1. Tag match (highest weight)
-      other_tags = other_post.tags.pluck(:name).map(&:downcase)
-      matching_tags = (post_tags & other_tags).count
-      score += matching_tags * 10
-
-      # 2. Same category/post_type
-      if other_post.post_type == post.post_type
-        score += 5
-      end
-
-      # 3. Title word match
-      other_title_words = other_post.title.downcase.split
-      matching_title_words = (post_words & other_title_words).count
-      score += matching_title_words * 3
-
-      # 4. Summary word match
-      if other_post.summery.present?
-        other_summary_words = other_post.summery.downcase.split
-        matching_summary_words = (post_words & other_summary_words).count
-        score += matching_summary_words * 2
-      end
-
-      {
-        post: other_post,
-        score: score,
-        matching_tags: matching_tags
-      }
+    tokenize = lambda do |text|
+      text.to_s.downcase
+          .scan(/[a-z0-9]+/)
+          .reject { |word| word.length < 4 || stop_words.include?(word) }
+          .uniq
     end
 
-    # Sort by score (highest first) and get top posts
-    scored_posts.sort_by { |item| -item[:score] }
-    .reject { |item| item[:score] == 0 }
-    .first(limit)
-    .map { |item| item[:post] }
+    current_tags = post.tags.map { |tag| tag.name.downcase.strip }
+    current_words = tokenize.call("#{post.title} #{post.summery}")
+
+    candidates = Post
+      .where.not(id: post.id)
+      .includes(:tags)
+      .to_a
+
+    ranked = candidates.filter_map do |candidate|
+      tags = candidate.tags.map { |tag| tag.name.downcase.strip }
+      shared_tags = current_tags & tags
+
+      specific_tags = shared_tags.reject { |tag| generic_tags.include?(tag) }
+      general_tags = shared_tags & generic_tags
+
+      title_matches = (
+        current_words & tokenize.call(candidate.title)
+      ).size
+
+      summary_matches = (
+        current_words & tokenize.call(candidate.summery)
+      ).size
+
+      next if specific_tags.empty? && title_matches.zero?
+
+      score =
+        specific_tags.size * 20 +
+        general_tags.size * 2 +
+        title_matches * 5 +
+        summary_matches
+
+      score += 2 if candidate.post_type == post.post_type
+
+      [candidate, score]
+    end
+
+    ranked
+      .sort_by { |candidate, score| [-score, -candidate.id] }
+      .first(limit)
+      .map(&:first)
   end
 
   def normalize_slug
