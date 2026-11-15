@@ -14,7 +14,11 @@
         <div class="reports-layout">
             <article class="featured-report">
                 <div class="featured-report-image">
-                    <%= image_tag @reports.first.image, alt: @reports.first.title %>
+                    <% if @reports.first.image.attached? %>
+  <%= image_tag @reports.first.image, alt: @reports.first.title %>
+<% else %>
+  <%= image_tag "/images/bitumen.webp", alt: @reports.first.title %>
+<% end %>
                     <div class="featured-report-overlay">
                         <span>WEEKLY REPORT</span>
                         <i class="fa-solid fa-arrow-up-right"></i>
