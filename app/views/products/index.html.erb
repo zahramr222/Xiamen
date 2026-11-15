@@ -54,7 +54,7 @@
         <div class="featured-product-image">
 
           <img
-            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=85"
+            src="/images/bitumen.webp"
             alt="Bitumen products for road construction and industrial applications"
           >
 
@@ -111,7 +111,7 @@
         <div class="featured-product-image">
 
           <img
-            src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
+            src="<%= @paraffin_wax&.image&.attached? ? url_for(@paraffin_wax.image) : '/images/bitumen.webp' %>"
             alt="Paraffin wax products for industrial and commercial applications"
           >
 

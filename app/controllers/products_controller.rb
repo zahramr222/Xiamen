@@ -10,7 +10,7 @@
     def index
   @products = Product.all.order(:name)
 
-  @paraffin_wax = Product.find_by(slug: "paraffin-wax")
+  @paraffin_wax = Product.find_by(slug: "semi-refined-paraffin-wax")
   @slack_wax    = Product.find_by(slug: "slack-wax")
   @footsoil     = Product.find_by(slug: "footsoil")
   @base_oil     = Product.find_by(slug: "base-oil")
