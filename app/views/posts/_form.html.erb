@@ -1,8 +1,9 @@
+
 <%= form_with(model: post, class: "admin-form") do |form| %>
 
   <div class="admin-form-header">
     <h1><%= post.persisted? ? "Edit Post" : "New Post" %></h1>
-    <p>Manage post content, classification and search engine information.</p>
+    <p>Manage post content, classification, publication date and search engine information.</p>
   </div>
 
   <% if post.errors.any? %>
@@ -21,13 +22,17 @@
 
     <div class="admin-form-group">
       <%= form.label :title %>
-      <%= form.text_field :title, placeholder: "Post title" %>
+      <%= form.text_field :title,
+            placeholder: "Post title" %>
     </div>
 
     <div class="admin-form-group">
       <%= form.label :slug %>
-      <%= form.text_field :slug, placeholder: "post-url-slug" %>
-      <small class="admin-form-help">URL-friendly identifier for this post.</small>
+      <%= form.text_field :slug,
+            placeholder: "post-url-slug" %>
+      <small class="admin-form-help">
+        URL-friendly identifier for this post.
+      </small>
     </div>
 
     <div class="admin-form-group">
@@ -35,6 +40,16 @@
       <%= form.select :post_type,
             Post::POST_TYPES.map { |type| [type, type] },
             { prompt: "Select Post Type" } %>
+    </div>
+
+    <div class="admin-form-group">
+      <%= form.label :published_at, "Publication Date" %>
+      <%= form.datetime_local_field :published_at %>
+      <small class="admin-form-help">
+        Set the publication date and time for this article.
+        Leave blank to use the original creation date.
+        Use the actual publication date for historical articles.
+      </small>
     </div>
   </section>
 
@@ -46,7 +61,9 @@
       <%= form.text_field :meta_title,
             maxlength: 60,
             placeholder: "SEO title for this page" %>
-      <small class="admin-form-help">Recommended: 50–60 characters.</small>
+      <small class="admin-form-help">
+        Recommended: 50–60 characters.
+      </small>
     </div>
 
     <div class="admin-form-group">
@@ -55,7 +72,9 @@
             maxlength: 160,
             rows: 4,
             placeholder: "SEO description for this page" %>
-      <small class="admin-form-help">Recommended: 140–160 characters.</small>
+      <small class="admin-form-help">
+        Recommended: 140–160 characters.
+      </small>
     </div>
   </section>
 
@@ -78,7 +97,20 @@
 
     <div class="admin-form-group">
       <%= form.label :image, "Post Image" %>
-      <%= form.file_field :image, class: "admin-form-file", accept: "image/*" %>
+      <%= form.file_field :image,
+            class: "admin-form-file",
+            accept: "image/*" %>
+
+      <% if post.persisted? && post.image.attached? %>
+        <div class="admin-form-current-image">
+          <small class="admin-form-help">
+            Current image:
+          </small>
+          <%= image_tag post.image,
+                alt: post.title,
+                style: "max-width: 220px; height: auto; display: block; margin-top: 10px; border-radius: 8px;" %>
+        </div>
+      <% end %>
     </div>
   </section>
 
@@ -89,8 +121,10 @@
       <%= label_tag :tag_names, "Tags" %>
       <%= text_field_tag :tag_names,
             @tag_names,
-            placeholder: "plastic, food, container" %>
-      <small class="admin-form-help">Separate tags with commas (,).</small>
+            placeholder: "bitumen, petroleum, industry" %>
+      <small class="admin-form-help">
+        Separate tags with commas (,).
+      </small>
     </div>
   </section>
 

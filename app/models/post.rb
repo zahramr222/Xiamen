@@ -29,11 +29,23 @@ validates :post_type, inclusion: { in: POST_TYPES }
   # Scopes for related posts
   scope :by_category, ->(category) { where(post_type: category) }
   scope :except_post, ->(post) { where.not(id: post) }
-  scope :latest, ->(limit) { order(created_at: :desc).limit(limit) }
+  
 
   # Method to get related posts
   def related_posts(limit: 3)
     RelatedPostsService.new(self, limit: limit).call
+  end
+
+  scope :by_publication_date, -> {
+    order(Arel.sql("COALESCE(posts.published_at, posts.created_at) DESC"))
+  }
+
+  scope :latest, ->(limit) {
+    by_publication_date.limit(limit)
+  }
+
+  def publication_date
+    published_at || created_at
   end
 
   private

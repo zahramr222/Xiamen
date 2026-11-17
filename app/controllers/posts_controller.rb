@@ -4,19 +4,19 @@ class PostsController < ApplicationController
 
   def index
     @reports = Post.reports
-    .order(created_at: :desc)
+    .by_publication_date
     .limit(4)
 
     @articles = Post.where(post_type: "Articles")
-    .order(created_at: :desc)
+    .by_publication_date
     .limit(4)
 
     @news = Post.where(post_type: "News")
-    .order(created_at: :desc)
+    .by_publication_date
     .limit(4)
 
     @applications = Post.where(post_type: "Applications")
-    .order(created_at: :desc)
+    .by_publication_date
     .limit(4)
 
     @current_type = params[:type].to_s.downcase
@@ -39,7 +39,7 @@ class PostsController < ApplicationController
       Post.all
     end
 
-    @posts_scope = @posts_scope.order(created_at: :desc)
+    @posts_scope = @posts_scope.by_publication_date
 
     @pagy, @posts = pagy(
       @posts_scope,
@@ -160,8 +160,11 @@ class PostsController < ApplicationController
       :content,
       :post_type,
       :image,
-      :summery
-      )
+      :summery,
+      :meta_title,
+      :meta_description,
+      :published_at
+    )
   end
 
   def save_tags

@@ -141,8 +141,8 @@
                   <%= post.post_type %>
                 </span>
 
-                <time datetime="<%= post.created_at.to_date %>">
-                  <%= post.created_at.strftime("%b %d, %Y") %>
+                <time datetime="<%= post.publication_date.to_date %>">
+                  <%= post.publication_date.strftime("%b %d, %Y") %>
                 </time>
 
               </div>
