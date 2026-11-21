@@ -5,7 +5,7 @@
         <div class="reports-header">
             <div class="reports-heading">
                 <div class="partners-label">
-                    <span class="partners-label-line"></span> MARKET INTELIGENCE
+                    <span class="partners-label-line"></span> MARKET INTELLIGENCE
                 </div>
             <h2>Market <span>Reports.</span></h2>
             </div>
@@ -27,7 +27,7 @@
                 <div class="featured-report-content">
                     <div class="report-meta">
                         <span class="report-category">Bitumen Market</span>
-                        <span class="report-date"><%= @reports.first.updated_at.strftime("%b %d, %Y") %></span>
+                        <span class="report-date"><%= @reports.first.publication_date.strftime("%b %d, %Y") %></span>
                     </div>
                     <h3><%= @reports.first.title %></h3>
                     <p><%= truncate(@reports.first.summery, length: 135) %></p>
@@ -40,12 +40,16 @@
                 <% @reports.drop(1).each do |po| %>
                     <article class="report-item">
                         <div class="report-item-image">
-                            <%= image_tag po.image, alt: po.title %>
+                            <% if po.image.attached? %>
+                                <%= image_tag po.image, alt: po.title %>
+                            <% else %>
+                                <%= image_tag "/images/bitumen.webp", alt: po.title %>
+                            <% end %>
                         </div>
                         <div class="report-item-content">
                             <div class="report-item-top">
                                 <span>MARKET REPORT</span>
-                                <time><%= po.updated_at.strftime("%b %d, %Y") %></time>
+                                <time><%= po.publication_date.strftime("%b %d, %Y") %></time>
                             </div>
                             <h3><%= po.title %></h3>
                             <%= link_to post_path(po.slug), class: "report-read-link" do %>
