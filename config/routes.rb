@@ -21,6 +21,7 @@ get "/up" => proc { [ 200, { "Content-Type" => "text/plain" }, [ "OK" ] ] }
 
 
   get "/about", to: "pages#about", as: :about
+  get "/supply-chain", to: "pages#supply_chain", as: :supply_chain
 
   get "/privacy-policy", to: "pages#privacy_policy", as: :privacy_policy
 

@@ -26,7 +26,7 @@
       </p>
     </div>
     <div class="about-hero-image">
-      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85" alt="About Global Synergy">
+      <%= image_tag "supply-chain-packaging.webp", alt: "Petroleum export and industrial logistics", loading: "lazy" %>
     </div>
   </section>
 
@@ -46,7 +46,8 @@
     </div>
   </section>
 
-  <!-- Team -->
+  <%#
+<!-- Team -->
   <section class="about-team">
     <div class="about-team-header">
       <span class="section-label"><span class="section-label-line"></span>OUR TEAM</span>
@@ -76,6 +77,7 @@
       </div>
     </div>
   </section>
+%>
 
   <%# <!-- History -->
   <section class="about-history">
@@ -138,32 +140,7 @@
     </div>
   </section>
 
-  <!-- Sponsorships -->
-  <section class="about-sponsorships">
-    <div class="about-sponsorships-header">
-      <span class="section-label"><span class="section-label-line"></span>OUR SPONSORSHIPS</span>
-      <h2 class="section-title">Trusted by <span>Industry Leaders</span></h2>
-      <p class="about-sponsorships-subtitle">We work alongside recognized industry bodies, inspection agencies, and trade partners to ensure every shipment meets the highest international standards.</p>
-    </div>
-    <div class="about-sponsorships-grid">
-      <div class="about-sponsor-card">
-        <i class="fa-solid fa-building"></i>
-        <span>Partner</span>
-      </div>
-      <div class="about-sponsor-card">
-        <i class="fa-solid fa-building"></i>
-        <span>Supplier</span>
-      </div>
-      <div class="about-sponsor-card">
-        <i class="fa-solid fa-building"></i>
-        <span>Buyer</span>
-      </div>
-      <div class="about-sponsor-card">
-        <i class="fa-solid fa-building"></i>
-        <span>Customer</span>
-      </div>
-    </div>
-  </section>
+  <%= render "home/partners" %>
 
   <!-- CTA -->
   <section class="about-cta">
@@ -180,30 +157,8 @@
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="newsletter-section">
-    <div class="newsletter-container">
-      <div class="newsletter-content">
-        <div class="newsletter-icon">
-          <i class="fa-regular fa-envelope"></i>
-        </div>
-        <div class="newsletter-text">
-          <span class="newsletter-label">STAY INFORMED</span>
-          <h2>Join our <span>newsletter</span></h2>
-          <p>Enter your email for weekly bitumen price updates &amp; trends.</p>
-        </div>
-      </div>
-      <form class="newsletter-form">
-        <div class="newsletter-input-wrap">
-          <i class="fa-regular fa-envelope"></i>
-          <input type="email" placeholder="Enter your email" required>
-        </div>
-        <button type="submit" class="newsletter-button">
-          Subscribe <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </form>
-    </div>
-  </section>
+  <!-- Newsletter: shared functional form -->
+<%= render "home/newsletter" %>
 
 </div>
 <style>

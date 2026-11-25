@@ -227,7 +227,7 @@
 
         <div class="nav-item has-dropdown">
 
-          <%= link_to "#",
+          <%= link_to posts_path,
           class: "nav-link nav-parent" do %>
 
           <span>Articles</span>
@@ -540,6 +540,8 @@ class: "header-logout-btn",
         </button>
 
         <div class="mobile-nav-submenu">
+
+          <%= link_to "View All Articles", posts_path, class: "mobile-product-title" %>
 
           <%= link_to "#{posts_path(type: 'reports')}#posts-explore" do %>
             <span>Reports</span>

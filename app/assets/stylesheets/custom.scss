@@ -16580,9 +16580,9 @@ th {
 
 .header-brand-image {
   display: block;
-  width: 190px;
+  width: 235px;
   height: auto;
-  max-height: 52px;
+  max-height: 65px;
   object-fit: contain;
 }
 
@@ -16596,12 +16596,938 @@ th {
 
 @media (max-width: 600px) {
   .header-brand-image {
-    width: 145px;
-    max-height: 42px;
+    width: 170px;
+    max-height: 48px;
   }
 
   .footer-brand-image {
     width: 200px;
     max-height: 67px;
+  }
+}
+
+/* =====================================================
+   SUPPLY CHAIN LANDING PAGE
+===================================================== */
+
+.supply-page {
+  --supply-navy: #0E3060;
+  --supply-gold: #8A6F3D;
+  --supply-muted: #64748b;
+  --supply-light: #f5f7fa;
+  color: #263548;
+}
+
+.supply-page h1,
+.supply-page h2,
+.supply-page h3 {
+  line-height: 1.2;
+}
+
+.supply-page h2 {
+  font-size: clamp(28px, 3vw, 43px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.supply-page h2 span {
+  color: var(--supply-gold);
+}
+
+.supply-section-label,
+.supply-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--supply-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.supply-eyebrow__line {
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.supply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 25px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.supply-btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.supply-btn--gold {
+  background: var(--supply-gold);
+  color: #fff;
+}
+
+.supply-btn--gold:hover {
+  background: #735a30;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.supply-btn--outline {
+  border-color: rgba(255,255,255,.55);
+  color: #fff;
+}
+
+.supply-btn--outline:hover {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+/* HERO */
+
+.supply-hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  min-height: 550px;
+  background: var(--supply-navy);
+}
+
+.supply-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(42px, 6vw, 100px);
+}
+
+.supply-hero h1 {
+  margin: 25px 0;
+  color: #fff;
+  font-size: clamp(36px, 4.2vw, 64px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+}
+
+.supply-hero h1 span {
+  display: block;
+  color: #d7bf8b;
+}
+
+.supply-hero__content > p {
+  max-width: 570px;
+  color: #d1dbe7;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.supply-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.supply-hero__visual {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.supply-hero__visual img,
+.supply-packaging__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.supply-hero__visual-label {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: rgba(14,48,96,.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* INTRO */
+
+.supply-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 100px 30px;
+}
+
+.supply-intro h2 {
+  margin-top: 15px;
+}
+
+.supply-intro > p {
+  color: var(--supply-muted);
+  line-height: 2;
+  font-size: 15px;
+}
+
+/* PROCESS */
+
+.supply-process {
+  padding: 100px 30px;
+  background: var(--supply-light);
+}
+
+.supply-section-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.supply-section-heading h2 {
+  margin: 15px 0;
+}
+
+.supply-section-heading p {
+  color: var(--supply-muted);
+  line-height: 1.8;
+}
+
+.supply-process__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.supply-step {
+  position: relative;
+  padding: 35px 23px;
+  background: #fff;
+  border: 1px solid #e6ebf1;
+  border-radius: 7px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.supply-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(14,48,96,.09);
+}
+
+.supply-step__number {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: #d7dfe8;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.supply-step__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 27px;
+  background: #eef2f7;
+  color: var(--supply-navy);
+  border-radius: 6px;
+  font-size: 20px;
+}
+
+.supply-step h3 {
+  margin-bottom: 15px;
+  color: var(--supply-navy);
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.supply-step p {
+  margin: 0;
+  color: var(--supply-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* PACKAGING */
+
+.supply-packaging {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 530px;
+}
+
+.supply-packaging__visual {
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.supply-packaging__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 100px);
+}
+
+.supply-packaging h2 {
+  margin: 18px 0 25px;
+}
+
+.supply-packaging__content > p {
+  color: var(--supply-muted);
+  line-height: 1.9;
+}
+
+.supply-packaging__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  margin: 20px 0;
+  color: var(--supply-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.supply-packaging__options i {
+  margin-right: 7px;
+  color: var(--supply-gold);
+}
+
+.supply-packaging__note {
+  font-size: 12px;
+}
+
+.supply-text-link {
+  margin-top: 18px;
+  color: var(--supply-navy);
+  font-weight: 750;
+  text-decoration: none;
+  border-bottom: 2px solid var(--supply-gold);
+  padding-bottom: 5px;
+}
+
+.supply-text-link:hover {
+  color: var(--supply-gold);
+}
+
+/* LOGISTICS */
+
+.supply-logistics {
+  padding: 100px 30px;
+  background: #fff;
+}
+
+.supply-logistics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1180px;
+  margin: auto;
+}
+
+.supply-logistics__grid article {
+  padding: 40px 35px;
+  border: 1px solid #e6ebf1;
+  border-top: 3px solid var(--supply-gold);
+  border-radius: 5px;
+}
+
+.supply-logistics__grid i {
+  margin-bottom: 24px;
+  color: var(--supply-gold);
+  font-size: 30px;
+}
+
+.supply-logistics__grid h3 {
+  color: var(--supply-navy);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.supply-logistics__grid p {
+  color: var(--supply-muted);
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+/* CTA */
+
+.supply-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 75px max(30px, calc((100vw - 1180px) / 2));
+  background: var(--supply-navy);
+}
+
+.supply-cta h2 {
+  margin: 16px 0;
+  color: #fff;
+}
+
+.supply-cta p {
+  max-width: 700px;
+  margin: 0;
+  color: #d1dbe7;
+  line-height: 1.85;
+}
+
+.supply-cta .supply-btn {
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .supply-process__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .supply-hero,
+  .supply-intro,
+  .supply-packaging {
+    grid-template-columns: 1fr;
+  }
+
+  .supply-hero__visual {
+    min-height: 320px;
+  }
+
+  .supply-intro,
+  .supply-process,
+  .supply-logistics {
+    padding: 65px 22px;
+  }
+
+  .supply-process__grid,
+  .supply-logistics__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .supply-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 65px 25px;
+  }
+}
+
+@media (max-width: 550px) {
+  .supply-hero__content {
+    padding: 55px 24px;
+  }
+
+  .supply-hero h1 {
+    font-size: 36px;
+  }
+
+  .supply-process__grid,
+  .supply-logistics__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .supply-packaging__content {
+    padding: 55px 24px;
+  }
+
+  .supply-hero__visual-label {
+    left: 15px;
+    bottom: 15px;
+    font-size: 9px;
+  }
+}
+
+
+/* =====================================================
+   HOME FEATURE CARDS — CLICKABLE HOVER
+===================================================== */
+
+.feature-card--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.feature-card--link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(14, 48, 96, 0.11);
+  border-color: #0E3060;
+  text-decoration: none;
+}
+
+.feature-card--link h3,
+.feature-card--link p,
+.feature-card--link .experience-note {
+  color: inherit;
+}
+
+.feature-card--link:focus-visible {
+  outline: 2px solid #8A6F3D;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card--link {
+    transition: none;
+  }
+
+  .feature-card--link:hover {
+    transform: none;
+  }
+}
+
+
+
+/* SUPPLY CHAIN — LAYOUT REFINEMENT V2 */
+
+/* Match the site's standard page width */
+.supply-page.container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Left-align section titles */
+.supply-page .supply-section-heading {
+  max-width: 1180px;
+  margin: 0 auto 48px;
+  text-align: left;
+}
+
+.supply-page h1,
+.supply-page h2,
+.supply-page h3,
+.supply-page .supply-section-heading p {
+  text-align: left;
+}
+
+/* Consistent inner widths */
+.supply-page .supply-intro,
+.supply-page .supply-process__grid,
+.supply-page .supply-logistics__grid {
+  max-width: 1180px;
+}
+
+/* Show the full wide packaging photograph */
+.supply-page .supply-packaging {
+  grid-template-columns: minmax(0, 1fr);
+  background: #fff;
+}
+
+.supply-page .supply-packaging__visual {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.supply-page .supply-packaging__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Packaging information below the photograph */
+.supply-page .supply-packaging__content {
+  padding: 48px clamp(24px, 5vw, 72px) 65px;
+}
+
+/* Keep the bottom CTA within its container */
+.supply-page .supply-cta {
+  padding: 65px clamp(24px, 5vw, 72px);
+}
+
+@media (max-width: 800px) {
+  .supply-page .supply-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .supply-page .supply-packaging__content {
+    padding: 35px 24px 55px;
+  }
+
+  .supply-page .supply-cta {
+    padding: 55px 24px;
+  }
+}
+
+/* =====================================================
+   SUPPLY CHAIN — DESIGN REFINEMENT V3
+===================================================== */
+
+/* Overall scale and alignment */
+.supply-page.container {
+  width: calc(100% - 40px);
+  max-width: 1160px;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0 auto;
+}
+
+.supply-page .supply-hero {
+  min-height: 470px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.supply-page .supply-hero__content {
+  padding: clamp(35px, 4.5vw, 65px);
+}
+
+.supply-page .supply-hero__visual {
+  border-radius: 0 14px 14px 0;
+}
+
+.supply-page .supply-intro {
+  padding: 75px 25px;
+  gap: 45px;
+}
+
+.supply-page .supply-process,
+.supply-page .supply-logistics {
+  padding: 75px 30px;
+}
+
+.supply-page .supply-process {
+  border-radius: 14px;
+}
+
+/* Large headings and their descriptions */
+.supply-page .supply-section-heading {
+  max-width: 100%;
+  margin: 0 0 42px;
+  text-align: left;
+}
+
+.supply-page .supply-section-heading h2,
+.supply-page .supply-section-heading p,
+.supply-page .supply-intro h2,
+.supply-page .supply-intro > p,
+.supply-page .supply-packaging h2,
+.supply-page .supply-packaging__content > p,
+.supply-page .supply-cta h2,
+.supply-page .supply-cta p {
+  text-align: left;
+}
+
+/* Keep small cards centered */
+.supply-page .supply-step h3,
+.supply-page .supply-step p,
+.supply-page .supply-logistics__grid h3,
+.supply-page .supply-logistics__grid p {
+  text-align: center;
+}
+
+.supply-page .supply-step__icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Restore two-column Packaging layout */
+.supply-page .supply-packaging {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 40px;
+  padding: 55px 25px;
+  background: #fff;
+}
+
+.supply-page .supply-packaging__visual {
+  width: 100%;
+  height: 440px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.supply-page .supply-packaging__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+}
+
+.supply-page .supply-packaging__content {
+  padding: 20px 0;
+  align-items: flex-start;
+}
+
+.supply-page .supply-packaging__options {
+  justify-content: flex-start;
+}
+
+.supply-page .supply-packaging__note {
+  text-align: left;
+}
+
+/* Rounded section treatment */
+.supply-page .supply-cta {
+  border-radius: 14px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .supply-page.container {
+    width: calc(100% - 24px);
+  }
+
+  .supply-page .supply-hero__visual {
+    border-radius: 0 0 14px 14px;
+  }
+
+  .supply-page .supply-packaging {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 45px 15px;
+  }
+
+  .supply-page .supply-packaging__visual {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .supply-page .supply-packaging__content {
+    padding: 15px 5px;
+  }
+}
+
+
+/* Align OUR APPROACH with its main heading */
+.supply-page .supply-intro .supply-section-label {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+
+/* Supply Chain Hero description alignment */
+.supply-page .supply-hero__content > p {
+  text-align: left;
+}
+
+
+/* Supply Chain — spacing before footer */
+.supply-page.container {
+  padding-bottom: 50px;
+}
+
+@media (max-width: 600px) {
+  .supply-page.container {
+    padding-bottom: 32px;
+  }
+}
+
+
+/* FOOTER OFFICE NAME VERTICAL ALIGNMENT */
+.footer-offices .office {
+  display: flex;
+  align-items: center;
+}
+
+.footer-offices .office-content {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.footer-offices .office-content strong {
+  display: block;
+  margin: 0;
+  line-height: 1.4;
+}
+
+
+/* PRODUCT & GRADE RESPONSIVE FINAL V1 */
+
+/* Restrict these improvements to Product and Grade detail pages */
+.grade-page:has(.product-show) .grade-main,
+.grade-page:has(.product-show) .product-show,
+.grade-page:has(.product-show) .product-show-details,
+.grade-page:has(.product-show) .product-show-info,
+.grade-page:has(.product-show) .product-show-image-wrapper {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Allow long descriptions and technical content to wrap */
+.grade-page:has(.product-show) .product-show-info-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.8;
+}
+
+.grade-page:has(.product-show) .product-show-info-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.grade-page:has(.product-show) .product-show-info-content table,
+.grade-page:has(.product-show) .product-show-info-content pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.grade-page:has(.product-show) .product-show-main-image {
+  display: block;
+  max-width: 100%;
+}
+
+
+
+/* Product & Grade: keep all three columns on desktop/tablet */
+@media (min-width: 701px) and (max-width: 1399px) {
+  .grade-page:has(.product-show) {
+    display: grid !important;
+    grid-template-columns:
+      clamp(150px, 15vw, 210px)
+      minmax(0, 1fr)
+      clamp(180px, 20vw, 255px) !important;
+    gap: clamp(12px, 2vw, 24px) !important;
+    align-items: start;
+  }
+
+  .grade-page:has(.product-show) > .grade-sidebar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grade-page:has(.product-show) > .grade-main {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grade-page:has(.product-show) > .grade-related-sidebar {
+    display: block !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-width: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+
+/* Narrow content: image above description, sidebars unchanged */
+@media (max-width: 1399px) {
+  .grade-page:has(.product-show) .product-show-details {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px;
+  }
+
+  .grade-page:has(.product-show) .product-show-image-wrapper,
+  .grade-page:has(.product-show) .product-show-info {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  .grade-page:has(.product-show) .product-show-image-wrapper {
+    max-width: 720px !important;
+  }
+}
+
+
+/* Only mobile: single-column layout */
+@media (max-width: 700px) {
+  .grade-page:has(.product-show) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .grade-page:has(.product-show) > .grade-sidebar {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .grade-page:has(.product-show) > .grade-main {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grade-page:has(.product-show) > .grade-related-sidebar {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .grade-page:has(.product-show) .product-show-header .section-title {
+    font-size: clamp(28px, 6vw, 40px);
+    overflow-wrap: anywhere;
+  }
+
+  .grade-page:has(.product-show) .product-grades-grid,
+  .grade-page:has(.product-show) .product-packings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+
+  .grade-page:has(.product-show) .product-show-details {
+    gap: 20px;
+  }
+
+  .grade-page:has(.product-show) .product-show-info-content {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .grade-page:has(.product-show) .product-grades-grid,
+  .grade-page:has(.product-show) .product-packings-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

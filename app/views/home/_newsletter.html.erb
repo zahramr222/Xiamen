@@ -41,11 +41,9 @@
                           <div
                             id="newsletter-turnstile"
                             class="cf-turnstile"
-                           data-sitekey="<%= Rails.application.credentials.dig(
-                              :cloudflare,
-                              :newsletter_turnstile,
-                              :site_key
-                            ) %>"
+                           data-sitekey="<%= Rails.env.development? || Rails.env.test? ?
+      '1x00000000000000000000AA' :
+      Rails.application.credentials.dig(:cloudflare, :turnstile, :site_key) %>"
                           ></div>
 
                           <button type="submit" class="newsletter-button">

@@ -43,6 +43,53 @@ class PagesController < ApplicationController
   # CONTACT
   # =====================================================
 
+  # =====================================================
+  # SUPPLY CHAIN
+  # =====================================================
+
+  def supply_chain
+    page_title = "Bitumen Supply Chain & Export Logistics"
+
+    page_description =
+      "Explore bitumen and petroleum product sourcing, specification review, steel drum and jumbo bag packaging, export documentation and shipment coordination."
+
+    page_url = "#{request.base_url}#{request.path}"
+
+    set_meta_tags(
+      title: page_title,
+      description: page_description,
+      canonical: page_url,
+      og: {
+        title: "#{page_title} | Global Synergy",
+        description: page_description,
+        type: "website",
+        url: page_url,
+        site_name: "Global Synergy"
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: "#{page_title} | Global Synergy",
+        description: page_description
+      }
+    )
+
+    related_titles = [
+      "Bitumen Procurement Report: Key Specifications and Supply Risks",
+      "Penetration Grade Bitumen: Properties, Grades and Selection Guide",
+      "Bitumen in Road Construction: From Binder Selection to Asphalt Performance"
+    ]
+
+    posts_by_title =
+      Post.where(title: related_titles).index_by(&:title)
+
+    @supply_chain_related_posts =
+      related_titles.filter_map { |title| posts_by_title[title] }
+
+    @breadcrumbs = [
+      { label: "Supply Chain" }
+    ]
+  end
+
   def contact
     @contact = Contact.new
 
@@ -209,11 +256,13 @@ class PagesController < ApplicationController
     return false if token.blank?
 
     secret_key =
-      Rails.application.credentials.dig(
-        :cloudflare,
-        :turnstile,
-        :secret_key
-      )
+      if Rails.env.development? || Rails.env.test?
+        "1x0000000000000000000000000000000AA"
+      else
+        Rails.application.credentials.dig(
+          :cloudflare, :turnstile, :secret_key
+        )
+      end
 
     verify_turnstile(token, secret_key)
   end

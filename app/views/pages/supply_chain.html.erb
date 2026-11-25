@@ -1,0 +1,198 @@
+<%# SUPPLY CHAIN SIDEBARS %>
+<% content_for(:left_sidebar) do %>
+  <%= render "shared/left_sidebar",
+      title: "Supply Chain",
+      nav_items: [
+        { id: "overview", label: "Overview" },
+        { id: "process", label: "Our Process" },
+        { id: "packaging", label: "Packaging" },
+        { id: "logistics", label: "Export Logistics" }
+      ],
+      order_text: "Request a Quote" %>
+<% end %>
+
+<% if @supply_chain_related_posts.present? %>
+  <% content_for(:right_sidebar) do %>
+    <%= related_articles(
+      nil,
+      posts: @supply_chain_related_posts,
+      label: "INSIGHTS",
+      title: "Related Articles",
+      description: "Insights into bitumen, petroleum product packaging and export supply."
+    ) %>
+  <% end %>
+<% end %>
+
+<% content_for(:page_title, "Bitumen Supply Chain & Export Logistics | Global Synergy") %>
+
+<main class="supply-page container">
+
+  <!-- HERO -->
+  <section class="supply-hero">
+    <div class="supply-hero__content">
+      <span class="supply-eyebrow">
+        <span class="supply-eyebrow__line"></span>
+        GLOBAL SYNERGY / SUPPLY CHAIN
+      </span>
+
+      <h1>
+        Reliable Supply Chain.
+        <span>From Sourcing to Delivery.</span>
+      </h1>
+
+      <p>
+        Connecting international buyers with petroleum products
+        through coordinated sourcing, product specification review,
+        suitable packaging and export logistics.
+      </p>
+
+      <div class="supply-hero__actions">
+        <%= link_to "Request a Quote", inquiry_path, class: "supply-btn supply-btn--gold" %>
+        <%= link_to "Explore Products", products_path, class: "supply-btn supply-btn--outline" %>
+      </div>
+    </div>
+
+    <div class="supply-hero__visual">
+      <img
+        src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85"
+        alt="International cargo logistics and freight operations"
+        loading="eager"
+      >
+      <div class="supply-hero__visual-label">
+        <i class="fa-solid fa-globe"></i>
+        INTERNATIONAL TRADE & LOGISTICS
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="supply-intro" id="overview">
+    <div>
+      <span class="supply-section-label">OUR APPROACH</span>
+      <h2>Supply Coordination <span>Built Around Your Needs</span></h2>
+    </div>
+
+    <p>
+      A dependable supply chain requires more than product availability.
+      At Global Synergy, our approach brings together product requirements,
+      packaging considerations, commercial documentation and delivery
+      coordination to support international procurement.
+    </p>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="supply-process" id="process">
+    <div class="supply-section-heading">
+      <span class="supply-section-label">HOW WE WORK</span>
+      <h2>Five Steps. <span>One Coordinated Process.</span></h2>
+      <p>From your initial inquiry to shipment coordination.</p>
+    </div>
+
+    <div class="supply-process__grid">
+      <% steps = [
+        ["01", "fa-magnifying-glass", "Product Sourcing",
+         "Reviewing product availability and matching supply options to your requested grade and quantity."],
+        ["02", "fa-flask", "Specification Review",
+         "Coordinating technical specifications and available product documentation for your review."],
+        ["03", "fa-boxes-stacked", "Packaging Selection",
+         "Identifying suitable available packaging options based on the product and shipment requirements."],
+        ["04", "fa-file-lines", "Trade Documentation",
+         "Coordinating applicable commercial and shipping documentation according to the transaction."],
+        ["05", "fa-ship", "Shipment Coordination",
+         "Supporting logistics arrangements and communication through the agreed delivery process."]
+      ] %>
+
+      <% steps.each do |number, icon, title, description| %>
+        <article class="supply-step">
+          <span class="supply-step__number"><%= number %></span>
+          <div class="supply-step__icon">
+            <i class="fa-solid <%= icon %>"></i>
+          </div>
+          <h3><%= title %></h3>
+          <p><%= description %></p>
+        </article>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- PACKAGING -->
+  <section class="supply-packaging" id="packaging">
+    <div class="supply-packaging__visual">
+      <%= image_tag "supply-chain-packaging.webp",
+          alt: "Bitumen steel drums and jumbo bags at an export shipping terminal",
+          loading: "lazy" %>
+    </div>
+
+    <div class="supply-packaging__content">
+      <span class="supply-section-label">PACKAGING & HANDLING</span>
+      <h2>Packaging That Fits <span>Your Shipment</span></h2>
+
+      <p>
+        Packaging selection depends on the product, quantity,
+        handling requirements and destination. We help buyers
+        review available options for their specific orders.
+      </p>
+
+      <div class="supply-packaging__options">
+        <div><i class="fa-solid fa-circle-check"></i> New Steel Drums</div>
+        <div><i class="fa-solid fa-circle-check"></i> Jumbo Bags</div>
+      </div>
+
+      <p class="supply-packaging__note">
+        Packaging availability and suitability are confirmed
+        according to the requested product.
+      </p>
+
+      <%= link_to "Explore Packaging Options", packings_path,
+          class: "supply-text-link" %>
+    </div>
+  </section>
+
+  <!-- LOGISTICS -->
+  <section class="supply-logistics" id="logistics">
+    <div class="supply-section-heading">
+      <span class="supply-section-label">INTERNATIONAL OPERATIONS</span>
+      <h2>Supporting <span>Cross-Border Trade</span></h2>
+      <p>
+        Clear communication and coordinated documentation
+        help buyers plan their international orders.
+      </p>
+    </div>
+
+    <div class="supply-logistics__grid">
+      <article>
+        <i class="fa-solid fa-earth-americas"></i>
+        <h3>International Coordination</h3>
+        <p>Communication across sourcing, commercial and logistics stages.</p>
+      </article>
+
+      <article>
+        <i class="fa-solid fa-file-contract"></i>
+        <h3>Documentation Support</h3>
+        <p>Coordination of applicable documentation based on agreed terms.</p>
+      </article>
+
+      <article>
+        <i class="fa-solid fa-handshake"></i>
+        <h3>Customer-Focused Service</h3>
+        <p>Order-specific communication from inquiry through delivery arrangements.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="supply-cta">
+    <div>
+      <span class="supply-section-label">WORK WITH GLOBAL SYNERGY</span>
+      <h2>Let's Discuss Your Next Shipment.</h2>
+      <p>
+        Tell us your required product, grade, quantity and destination.
+        Our team can review your inquiry and available supply options.
+      </p>
+    </div>
+
+    <%= link_to "Send an Inquiry", inquiry_path,
+        class: "supply-btn supply-btn--gold" %>
+  </section>
+
+</main>

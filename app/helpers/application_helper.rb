@@ -72,14 +72,33 @@ module ApplicationHelper
   # RELATED ARTICLES
   # =====================================================
 
+
+  def archive_original_published(post)
+    archive_titles = [
+      "slack wax market outlook",
+      "global base oil price outlook",
+      "saudi production cuts",
+      "rubber process oil market forecast",
+      "weekly bitumen market report",
+      "china and india oil demand"
+    ]
+
+    return unless archive_titles.any? do |title|
+      post.title.to_s.downcase.include?(title)
+    end
+
+    post.publication_date&.strftime("%B %d, %Y")
+  end
+
   def related_articles(
     source,
     limit: 3,
     label: "INSIGHTS",
     title: "Related Articles",
-    description: nil
+    description: nil,
+    posts: nil
   )
-    related_posts = find_related_posts(source, limit)
+    related_posts = posts.nil? ? find_related_posts(source, limit) : posts
 
     articles_data = related_posts.map do |post|
       {
@@ -106,7 +125,7 @@ module ApplicationHelper
     end
 
 
-    if articles_data.empty?
+    if articles_data.empty? && posts.nil?
   random_posts = Post.order(Arel.sql("RANDOM()")).limit(3)
 
   articles_data = random_posts.map do |post|
@@ -235,7 +254,7 @@ module ApplicationHelper
       "headline": post.title,
       "description": description,
       "url": post_url(post),
-      "datePublished": post.created_at.iso8601,
+      "datePublished": post.publication_date.iso8601,
       "dateModified": post.updated_at.iso8601,
       "image": image_url,
       "publisher": {

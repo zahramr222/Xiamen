@@ -36,11 +36,10 @@
       <div class="post-meta">
         <span class="post-meta-item">
           <i class="fa-regular fa-calendar"></i>
-          <%= @post.publication_date.strftime("%B %d, %Y") %>
-        </span>
-        <span class="post-meta-item">
-          <i class="fa-regular fa-clock"></i>
-          <%= time_ago_in_words(@post.publication_date) %> ago
+          Published:
+          <time datetime="<%= @post.publication_date.to_date.iso8601 %>">
+            <%= @post.publication_date.strftime("%B %d, %Y") %>
+          </time>
         </span>
         <% if @post.tags.present? %>
           <span class="post-meta-item">
@@ -99,7 +98,9 @@
           <div class="post-related-content">
             <span class="post-related-type"><%= related.post_type&.upcase || "POST" %></span>
             <h3><%= related.title %></h3>
-            <span class="post-related-date"><%= related.publication_date.strftime("%b %d, %Y") %></span>
+            <span class="post-related-date">
+              Published: <%= related.publication_date.strftime("%b %d, %Y") %>
+            </span>
           </div>
         <% end %>
       <% end %>
