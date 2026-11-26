@@ -11,4 +11,4 @@ Disallow: /post_tags/
 
 Allow: /
 
-Sitemap: https://globalsynergy-co.com/sitemap.xml
+Sitemap: https://globalsynergy-co.org/sitemap.xml

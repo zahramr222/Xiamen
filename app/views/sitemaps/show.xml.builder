@@ -1,11 +1,12 @@
 xml.instruct! :xml, version: "1.0", encoding: "UTF-8"
 
-base_url = "https://globalsynergy-co.com"
+base_url = "https://globalsynergy-co.org"
 
 xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
   [
     "#{base_url}/",
     "#{base_url}/about",
+    "#{base_url}/supply-chain",
     "#{base_url}/contact",
     "#{base_url}/inquiry",
     "#{base_url}/products",
