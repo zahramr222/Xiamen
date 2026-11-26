@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <link rel="icon" type="image/png" href="/global-synergy-favicon.png?v=3">
+    <link rel="apple-touch-icon" href="/global-synergy-favicon.png?v=3">
   <title>Global Synergy</title>
     
     <%= display_meta_tags(default_meta_tags) %>
@@ -46,16 +48,11 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
     <%= stylesheet_link_tag "fontawesome/all", "data-turbo-track": "reload" %>
-    <%= favicon_link_tag "favicon.png", rel: "icon", type: "image/png" %>
-  <%= favicon_link_tag "favicon.png", rel: "apple-touch-icon" %>
 </head>
 
   <body>
