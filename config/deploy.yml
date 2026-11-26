@@ -9,8 +9,10 @@ servers:
 
 # Proxy
 proxy:
-  host: 37.221.21.211
-  ssl: false
+  hosts:
+    - globalsynergy-co.org
+    - www.globalsynergy-co.org
+  ssl: true
   run:
     publish: true
 
