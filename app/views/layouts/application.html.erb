@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+  <title>Global Synergy</title>
+    
     <%= display_meta_tags(default_meta_tags) %>
 
     <!-- Organization Structured Data -->
@@ -52,7 +54,9 @@
     <%= javascript_importmap_tags %>
 
     <%= stylesheet_link_tag "fontawesome/all", "data-turbo-track": "reload" %>
-  </head>
+    <%= favicon_link_tag "favicon.png", rel: "icon", type: "image/png" %>
+  <%= favicon_link_tag "favicon.png", rel: "apple-touch-icon" %>
+</head>
 
   <body>
     <div class="page">
