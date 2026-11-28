@@ -1,4 +1,22 @@
 Rails.application.routes.draw do
+  # BEGIN GLOBAL SYNERGY LEGACY REDIRECTS
+  get "/grades/n234", to: redirect("/products/carbon-black/carbon-black-n234", status: 301)
+  get "/grades/n326", to: redirect("/products/carbon-black/carbon-black-n326", status: 301)
+  get "/grades/n330", to: redirect("/products/carbon-black/carbon-black-n330", status: 301)
+  get "/grades/sn-150", to: redirect("/products/base-oil/base-oil-sn-150", status: 301)
+  get "/grades/sn-500", to: redirect("/products/base-oil/base-oil-sn-500", status: 301)
+  get "/grades/80-100", to: redirect("/products/penetration-bitumen/bitumen-penetration-80-100", status: 301)
+  get "/grades/40-50", to: redirect("/products/penetration-bitumen/bitumen-penetration-40-50", status: 301)
+  get "/grades/85-25", to: redirect("/products/oxidized-bitumen/oxidized-bitumen-85-25", status: 301)
+  get "/grades/foots-oil", to: redirect("/products/footsoil", status: 301)
+  get "/products/foots-oil", to: redirect("/products/footsoil", status: 301)
+  get "/posts/news", to: redirect("/posts", status: 301)
+  get "/posts/articles", to: redirect("/posts", status: 301)
+  get "/inquries/new", to: redirect("/inquiry", status: 301)
+  get "/posts/slack-wax-market-set-to-experience-moderate-growth-projected-to-reach-3-88-billion-in-2023-with-a-cagr-of-1-5", to: redirect("/posts/slack-wax-market-outlook-2023-archive", status: 301)
+  get "/posts/global-base-oils-week-of-aug-7-price-outlook-arbitrage", to: redirect("/posts/global-base-oil-price-outlook-august-2023-archive", status: 301)
+  # END GLOBAL SYNERGY LEGACY REDIRECTS
+
 get "/up" => proc { [ 200, { "Content-Type" => "text/plain" }, [ "OK" ] ] }
   get "search/index"
   devise_for :users,

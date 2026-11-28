@@ -1,4 +1,21 @@
 class ApplicationController < ActionController::Base
+
+  before_action :redirect_www_to_apex, if: :www_host_request?
+
+  private def www_host_request?
+    Rails.env.production? &&
+      request.host == "www.globalsynergy-co.org" &&
+      (request.get? || request.head?)
+  end
+
+  private def redirect_www_to_apex
+    redirect_to(
+      "https://globalsynergy-co.org#{request.fullpath}",
+      status: :moved_permanently,
+      allow_other_host: true
+    )
+  end
+
   include Pagy::Method
 
 
