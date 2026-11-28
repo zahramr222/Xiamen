@@ -22,6 +22,7 @@
       set_meta_tags(
         title: page_title,
         description: page_description,
+        canonical: page_url,
 
         og: {
           title: "#{page_title} | Global Synergy",

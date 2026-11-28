@@ -11,7 +11,8 @@ xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
     "#{base_url}/inquiry",
     "#{base_url}/products",
     "#{base_url}/products/bitumen",
-    "#{base_url}/posts"
+    "#{base_url}/posts",
+    "#{base_url}/packings"
   ].each do |url|
     xml.url do
       xml.loc url

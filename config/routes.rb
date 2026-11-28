@@ -16,6 +16,17 @@ Rails.application.routes.draw do
   get "/posts/slack-wax-market-set-to-experience-moderate-growth-projected-to-reach-3-88-billion-in-2023-with-a-cagr-of-1-5", to: redirect("/posts/slack-wax-market-outlook-2023-archive", status: 301)
   get "/posts/global-base-oils-week-of-aug-7-price-outlook-arbitrage", to: redirect("/posts/global-base-oil-price-outlook-august-2023-archive", status: 301)
   # END GLOBAL SYNERGY LEGACY REDIRECTS
+  # BEGIN GSC VERIFIED GRADE REDIRECTS
+  get "/grades/115-15", to: redirect("/products/oxidized-bitumen/oxidized-bitumen-115-15", status: 301)
+  get "/grades/60-70", to: redirect("/products/penetration-bitumen/bitumen-penetration-60-70", status: 301)
+  get "/grades/95-25", to: redirect("/products/oxidized-bitumen/oxidized-bitumen-95-25", status: 301)
+  get "/grades/n220", to: redirect("/products/carbon-black/carbon-black-n220", status: 301)
+  get "/grades/n339", to: redirect("/products/carbon-black/carbon-black-n339", status: 301)
+  get "/grades/n375", to: redirect("/products/carbon-black/carbon-black-n375", status: 301)
+  get "/grades/n550", to: redirect("/products/carbon-black/carbon-black-n550", status: 301)
+  get "/grades/n660", to: redirect("/products/carbon-black/carbon-black-n660", status: 301)
+  # END GSC VERIFIED GRADE REDIRECTS
+
 
 get "/up" => proc { [ 200, { "Content-Type" => "text/plain" }, [ "OK" ] ] }
   get "search/index"
