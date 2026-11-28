@@ -36,7 +36,8 @@ module ApplicationHelper
   # =====================================================
 
   def canonical_url
-    "#{request.base_url}#{request.path}"
+    base = Rails.env.production? ? "https://globalsynergy-co.org" : request.base_url
+    "#{base}#{request.path}"
   end
 
 
