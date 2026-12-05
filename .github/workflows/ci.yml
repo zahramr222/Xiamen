@@ -152,7 +152,7 @@ jobs:
         run: if [ -d test/system ]; then bin/rails db:test:prepare test:system; else echo "No system tests yet - skipping"; fi
 
       - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots
