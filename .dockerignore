@@ -70,3 +70,6 @@
 /ync
 /ynс
 /request.remote_ip
+
+# Production database backups
+/backups/
