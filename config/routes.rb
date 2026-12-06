@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   get "/grades/85-25", to: redirect("/products/oxidized-bitumen/oxidized-bitumen-85-25", status: 301)
   get "/grades/foots-oil", to: redirect("/products/footsoil", status: 301)
   get "/products/foots-oil", to: redirect("/products/footsoil", status: 301)
+  get "/posts/understanding-rpo-grades-choosing-the-right-rubber-process-oil", to: redirect("/posts/rubber-process-oil-rpo-types-applications", status: 301)
   get "/posts/news", to: redirect("/posts", status: 301)
   get "/posts/articles", to: redirect("/posts", status: 301)
   get "/inquries/new", to: redirect("/inquiry", status: 301)
