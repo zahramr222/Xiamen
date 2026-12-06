@@ -49,3 +49,24 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Local backups and SEO audit artifacts
+**/*.bak
+**/*.save
+**/*.related_backup
+**/*_backup.json
+**/*_audit.json
+**/*.csv
+**/*.zip
+/gsc_58_urls_audit.py
+/global_synergy_archive_batch2.rb
+/global_synergy_content_patch.rb
+/global_synergy_posts.rb
+/packing_patch.rb
+
+# Accidental local files
+/e
+/token,
+/ync
+/ynс
+/request.remote_ip
