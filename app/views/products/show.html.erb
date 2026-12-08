@@ -77,7 +77,7 @@
   <% if @product.additional_content.present? %>
     <section class="product-show-additional" id="additional-content">
       <div class="product-show-info-content">
-        <%= simple_format(@product.additional_content) %>
+        <%= safe_content_html(@product.additional_content) %>
       </div>
     </section>
   <% end %>
