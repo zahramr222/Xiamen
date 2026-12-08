@@ -41,6 +41,12 @@
       <small class="admin-form-help">Recommended: 50–60 characters.</small>
     </div>
 
+  <%# GS-ADDITIONAL-CONTENT-FIELD %>
+  <div class="field gs-additional-content-field">
+    <%= form.label :additional_content, "Additional content (below the image and introduction)" %>
+    <%= form.text_area :additional_content, rows: 14, placeholder: "Detailed applications, comparisons, technical guidance, and FAQs..." %>
+  </div>
+
     <div class="admin-form-group">
       <%= form.label :meta_description, "SEO Meta Description" %>
       <%= form.text_area :meta_description,

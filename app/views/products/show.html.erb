@@ -73,6 +73,16 @@
       </div>
     </div>
 
+  <%# GS-ADDITIONAL-CONTENT-BLOCK: long-form copy stays below the image + intro row %>
+  <% if @product.additional_content.present? %>
+    <section class="product-show-additional" id="additional-content">
+      <div class="product-show-info-content">
+        <%= simple_format(@product.additional_content) %>
+      </div>
+    </section>
+  <% end %>
+
+
     <% if @single_named_grade&.specifications&.any? %>
       <%= render "shared/grade_specifications", grade: @single_named_grade %>
     <% end %>

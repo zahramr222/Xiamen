@@ -17531,3 +17531,70 @@ th {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* GS ADDITIONAL CONTENT + STICKY SIDEBARS 2026-12-08 */
+/* Separate long copy: below the original image-and-introduction row */
+.grade-page:has(.product-show) .product-show-additional {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 56px;
+  clear: both;
+}
+.grade-page:has(.product-show) .product-show-additional .product-show-info-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.grade-page:has(.product-show) .product-show-additional img {
+  max-width: 100%; height: auto;
+}
+@media (min-width: 701px) {
+  /* Sticky the OUTER sidebars; do not make the entire left sidebar scroll. */
+  .grade-page:has(.product-show) > .grade-sidebar,
+  .grade-page:has(.product-show) > .grade-related-sidebar {
+    position: sticky !important;
+    top: 82px !important;
+    align-self: start !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  /* Fixed-height left panel with an always visible Order button. */
+  .grade-page:has(.product-show) > .grade-sidebar {
+    height: calc(100dvh - 82px) !important;
+    max-height: calc(100dvh - 82px) !important;
+  }
+  .grade-page:has(.product-show) .grade-sidebar-inner {
+    position: relative !important;
+    top: auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+    padding-bottom: 16px !important;
+  }
+  .grade-page:has(.product-show) .grade-nav {
+    min-height: 0;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  .grade-page:has(.product-show) .grade-order-button {
+    position: static !important;
+    margin-top: auto !important;
+    flex: 0 0 auto;
+  }
+  /* Right related-articles panel may scroll internally if longer than screen. */
+  .grade-page:has(.product-show) > .grade-related-sidebar {
+    max-height: calc(100dvh - 96px) !important;
+    overflow-y: auto !important;
+  }
+  .grade-page:has(.product-show) .grade-related-sidebar-inner {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+  }
+}

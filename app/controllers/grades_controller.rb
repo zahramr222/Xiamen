@@ -115,6 +115,7 @@
 
     def grade_params
       params.require(:grade).permit(
+      :additional_content,
         :name,
         :slug,
         :content,

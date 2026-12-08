@@ -143,6 +143,16 @@
 
   </div>
 
+  <%# GS-ADDITIONAL-CONTENT-BLOCK: long-form copy stays below the image + intro row %>
+  <% if @grade.additional_content.present? %>
+    <section class="product-show-additional" id="additional-content">
+      <div class="product-show-info-content">
+        <%= safe_content_html(@grade.additional_content) %>
+      </div>
+    </section>
+  <% end %>
+
+
 
   <%# ===================================================
       SPECIFICATIONS

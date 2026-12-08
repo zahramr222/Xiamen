@@ -216,6 +216,7 @@ end
     # Strong Parameters
     def product_params
       params.require(:product).permit(
+      :additional_content,
         :name,
         :content,
         :slug,
