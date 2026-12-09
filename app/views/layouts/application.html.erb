@@ -22,15 +22,7 @@
       </script>
     <% end %>
 
-    <% if defined?(@product) &&
-          @product.present? &&
-          controller_name == "products" &&
-          action_name == "show" &&
-          @product.slug.to_s != "other-products" %>
-      <script type="application/ld+json">
-        <%= raw ERB::Util.json_escape(product_schema(@product).to_json) %>
-      </script>
-    <% end %>
+
 
     <% if defined?(@post) &&
           @post.present? &&
