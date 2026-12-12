@@ -4,7 +4,7 @@ Disallow: /users/
 Disallow: /products/new
 Disallow: /posts/new
 Disallow: /grades/new
-Disallow: /packings/new
+Disallow: /packings/new$
 Disallow: /specifications/new
 Disallow: /tags/
 Disallow: /post_tags/
