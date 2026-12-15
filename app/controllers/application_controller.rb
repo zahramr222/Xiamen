@@ -75,6 +75,7 @@ def load_navigation
 end
 
 def set_record_meta_tags(record)
+  @buyer_guide = BuyerGuide.for(record)
   record_name =
   if record.respond_to?(:name)
     record.name
@@ -85,7 +86,9 @@ def set_record_meta_tags(record)
   end
 
   meta_title =
-  if record.respond_to?(:meta_title) && record.meta_title.present?
+  if @buyer_guide
+    @buyer_guide.fetch(:title)
+  elsif record.respond_to?(:meta_title) && record.meta_title.present?
     record.meta_title
   else
     record_name
@@ -96,7 +99,9 @@ def set_record_meta_tags(record)
   full_title = "#{meta_title} | Global Synergy"
 
   meta_description =
-  if record.respond_to?(:meta_description) && record.meta_description.present?
+  if @buyer_guide
+    @buyer_guide.fetch(:description)
+  elsif record.respond_to?(:meta_description) && record.meta_description.present?
     record.meta_description
   else
     "Explore #{record_name} from Global Synergy, a reliable supplier and exporter of bitumen and petroleum products."

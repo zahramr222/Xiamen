@@ -1,5 +1,6 @@
 class Search
   include Rails.application.routes.url_helpers
+  include GradeLinksHelper
 
   MINIMUM_QUERY_LENGTH = 3
   MAX_RESULTS = 20
@@ -39,10 +40,10 @@ class Search
           image: image_url_for(product)
         }
       end
-      tag.grades.find_each do |grade|
+      tag.grades.includes(:product).find_each do |grade|
         results << {
           type: "Grade", id: grade.id, title: grade.name,
-          url: grade_path(grade), matched_by: "tag", score: 1000,
+          url: public_grade_path(grade), matched_by: "tag", score: 1000,
           image: image_url_for(grade)
         }
       end
@@ -83,7 +84,7 @@ class Search
 
   def search_grades
     term = "%#{ActiveRecord::Base.sanitize_sql_like(query)}%"
-    Grade.where("name ILIKE :term OR content ILIKE :term", term: term).find_each.map do |grade|
+    Grade.includes(:product).where("name ILIKE :term OR content ILIKE :term", term: term).find_each.map do |grade|
       if grade.name.to_s.downcase.include?(query.downcase)
         score = 500; matched_by = "name"
       else
@@ -91,7 +92,7 @@ class Search
       end
       {
         type: "Grade", id: grade.id, title: grade.name,
-        url: grade_path(grade), matched_by: matched_by, score: score,
+        url: public_grade_path(grade), matched_by: matched_by, score: score,
         image: image_url_for(grade)
       }
     end

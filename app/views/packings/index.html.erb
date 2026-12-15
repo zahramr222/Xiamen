@@ -102,10 +102,10 @@
 
                   <span>Used in:</span>
 
-                  <% packing.grades.limit(3).each do |grade| %>
+                  <% packing.grades.includes(:product).limit(3).each do |grade| %>
 
                   <%= link_to grade.name,
-                  grade_path(grade),
+                  public_grade_path(grade),
                   class: "product-packing-grade-tag" %>
 
                   <% end %>

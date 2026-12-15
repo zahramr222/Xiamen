@@ -80,7 +80,7 @@
                     <% product.grades.limit(5).each do |grade| %>
 
                     <li>
-                      <%= link_to grade_path(grade),
+                      <%= link_to public_grade_path(grade, product),
                       class: "mega-grade-link" do %>
 
                       <span><%= grade.name %></span>
@@ -419,7 +419,7 @@ class: "header-logout-btn",
 
               <% product.grades.limit(5).each do |grade| %>
 
-              <%= link_to grade.name, grade_path(grade) %>
+              <%= link_to grade.name, public_grade_path(grade, product) %>
 
               <% end %>
 

@@ -124,11 +124,12 @@
           About <%= @grade.name %>
         </h2>
 
+        <%= render "shared/buyer_guide", guide: @buyer_guide if @buyer_guide %>
         <% if @grade.content.present? %>
 
           <%= safe_content_html(@grade.content) %>
 
-        <% else %>
+        <% elsif !@buyer_guide %>
 
           <p>
             Premium quality <%= @grade.name %> supplied for
@@ -144,7 +145,7 @@
   </div>
 
   <%# GS-ADDITIONAL-CONTENT-BLOCK: long-form copy stays below the image + intro row %>
-  <% if @grade.additional_content.present? %>
+  <% if @grade.try(:additional_content).present? %>
     <section class="product-show-additional" id="additional-content">
       <div class="product-show-info-content">
         <%= safe_content_html(@grade.additional_content) %>

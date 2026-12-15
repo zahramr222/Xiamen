@@ -63,6 +63,12 @@
           <% if @product.content.present? %>
             <%= simple_format(@product.content) %>
           <% end %>
+          <% if @buyer_guide %>
+            <%= render "shared/buyer_guide", guide: @buyer_guide %>
+            <% if @product.slug == "base-oil" && (sn500 = @grades.find { |grade| grade.slug == "base-oil-sn-500" }) %>
+              <p><%= link_to "Review SN500 base oil specifications", product_grade_path(@product, sn500) %></p>
+            <% end %>
+          <% end %>
           <% if @product.try(:supply_capacity).present? %>
             <div class="product-show-supply">
               <span class="supply-badge">Supply Capacity: <%= @product.supply_capacity %> MT / Month</span>
@@ -74,7 +80,7 @@
     </div>
 
   <%# GS-ADDITIONAL-CONTENT-BLOCK: long-form copy stays below the image + intro row %>
-  <% if @product.additional_content.present? %>
+  <% if @product.try(:additional_content).present? %>
     <section class="product-show-additional" id="additional-content">
       <div class="product-show-info-content">
         <%= safe_content_html(@product.additional_content) %>

@@ -88,7 +88,7 @@
 
         <p>
           <%= @products[0]&.content.present? ?
-                truncate(@products[0].content, length: 100) :
+                product_excerpt(@products[0].content) :
                 "Premium product supplier for global projects" %>
         </p>
 
@@ -115,7 +115,7 @@
 
         <p>
           <%= @products[1]&.content.present? ?
-                truncate(@products[1].content, length: 100) :
+                product_excerpt(@products[1].content) :
                 "Premium product supplier for global projects" %>
         </p>
 
@@ -160,7 +160,7 @@
 
         <p>
           <%= @products[2]&.content.present? ?
-                truncate(@products[2].content, length: 100) :
+                product_excerpt(@products[2].content) :
                 "Premium product supplier for global projects" %>
         </p>
 
@@ -223,7 +223,7 @@
 
         <p>
           <%= @products[3]&.content.present? ?
-                truncate(@products[3].content, length: 100) :
+                product_excerpt(@products[3].content) :
                 "Premium product supplier for global projects" %>
         </p>
 
@@ -268,7 +268,7 @@
 
         <p>
           <%= @products[4]&.content.present? ?
-                truncate(@products[4].content, length: 100) :
+                product_excerpt(@products[4].content) :
                 "Premium product supplier for global projects" %>
         </p>
 

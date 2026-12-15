@@ -50,6 +50,8 @@ module ApplicationHelper
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Global Synergy",
+      "telephone": "+971505128033",
+      "email": "info@globalsynergy-co.com",
       "url": request.base_url
     }
   end
