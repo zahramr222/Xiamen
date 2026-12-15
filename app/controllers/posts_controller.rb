@@ -36,6 +36,7 @@ class PostsController < ApplicationController
       Post.where(post_type: "Applications")
 
     else
+      @current_type = ""
       Post.all
     end
 
@@ -49,11 +50,15 @@ class PostsController < ApplicationController
     page_title = posts_index_meta_title
     page_description = posts_index_meta_description
 
-    page_url = "#{request.base_url}#{request.path}"
+    archive_params = {}
+    archive_params[:type] = @current_type if @current_type.present?
+    archive_params[:page] = @pagy.page if @pagy.page > 1
+    page_url = helpers.canonical_url
+    page_url += "?#{archive_params.to_query}" if archive_params.any?
 
     set_meta_tags(
       title: page_title,
-
+      canonical: page_url,
       description: page_description,
 
       og: {
