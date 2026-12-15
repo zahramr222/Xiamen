@@ -305,26 +305,12 @@ module ApplicationHelper
       .limit(limit)
   end
 
+  CONTENT_TAGS = %w[
+    p br strong b em i u ul ol li h2 h3 h4 h5 a blockquote
+    table thead tbody tr th td span div
+  ].freeze
+
   def safe_content_html(content)
-  sanitize(
-    content,
-    tags: %w[
-      p br
-      strong b em i u
-      ul ol li
-      h2 h3 h4 h5
-      a
-      blockquote
-      table thead tbody tr th td
-      span div
-    ],
-    attributes: %w[
-      href
-      title
-      target
-      rel
-      class
-    ]
-  )
-end
+    sanitize(content, tags: CONTENT_TAGS, attributes: %w[href title target rel class])
+  end
 end
