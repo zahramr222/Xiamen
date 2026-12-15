@@ -72,7 +72,7 @@
   <div class="post-content" id="content">
     <div class="post-content-wrapper">
       <% if @post.content.present? %>
-        <%= safe_content_html(simple_format(@post.content)) %>
+        <%= post_body_html(@post.content) %>
       <% else %>
         <p class="text-muted">No content available.</p>
       <% end %>
