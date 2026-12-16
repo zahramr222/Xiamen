@@ -16,9 +16,9 @@
           <span class="section-label-line"></span>
           BITUMEN
         </span>
-        <h1>Premium Quality <span>Bitumen</span> for Industrial Use</h1>
+        <h1>Compare <span>Bitumen</span> Types and Grades</h1>
         <p class="bitumen-hero-description">
-          Buy high-quality bitumen for road construction, paving and industrial applications with reliable international supply and competitive prices.
+          Match your paving, surface treatment or waterproofing project to a bitumen type, then check the grade against your project specification.
         </p>
         <div class="bitumen-hero-actions">
           <%= link_to inquiry_path, class: "about-btn about-btn-primary" do %>
@@ -46,8 +46,7 @@
         </span>
         <h2>Explore Our <span>Bitumen Range</span></h2>
         <p>
-          Our bitumen products meet the highest standards of quality and performance, making them a 
-          preferred choice for road constructors and industrial companies worldwide.
+          Choose a bitumen type, then open a grade to review its technical specifications.
         </p>
       </div>
 
@@ -59,11 +58,11 @@
             <i class="fa-solid fa-fire"></i>
           </div>
           <h3>Oxidized Bitumen</h3>
-          <p>High-quality oxidized bitumen for industrial applications with excellent durability.</p>
+          <p>Compare 85/25 and 95/25 for roofing and waterproofing applications.</p>
           
-          <%= link_to (@oxidized_bitumen.present? ? (@oxidized_bitumen.present? ? product_path(@oxidized_bitumen) : products_path) : products_path), class: "bitumen-product-link" do %>
-          View Products
-          <i class="fa-solid fa-arrow-right"></i>
+          <%= link_to (@oxidized_bitumen ? product_path(@oxidized_bitumen) : products_path), class: "bitumen-product-link" do %>
+            <%= @oxidized_bitumen ? "Oxidized grades" : "All products" %>
+            <i class="fa-solid fa-arrow-right"></i>
           <% end %>
         </article>
 
@@ -73,11 +72,11 @@
             <i class="fa-solid fa-road"></i>
           </div>
           <h3>Penetration Bitumen</h3>
-          <p>Standard penetration grade bitumen for road construction and paving applications.</p>
+          <p>Compare 40/50, 60/70 and 80/100 for asphalt production and road paving.</p>
           
-          <%= link_to (@penetration_bitumen.present? ? (@penetration_bitumen.present? ? product_path(@penetration_bitumen) : products_path) : products_path), class: "bitumen-product-link" do %>
-          View Products
-          <i class="fa-solid fa-arrow-right"></i>
+          <%= link_to (@penetration_bitumen ? product_path(@penetration_bitumen) : products_path), class: "bitumen-product-link" do %>
+            <%= @penetration_bitumen ? "Penetration grades" : "All products" %>
+            <i class="fa-solid fa-arrow-right"></i>
           <% end %>
         </article>
 
@@ -87,11 +86,11 @@
             <i class="fa-solid fa-droplet"></i>
           </div>
           <h3>Cutback Bitumen</h3>
-          <p>Bitumen dissolved in solvent for cold application, ideal for surface treatments.</p>
+          <p>Check the curing rate specified for prime coats and surface treatments.</p>
           
-          <%= link_to (@cutback_bitumen.present? ? (@cutback_bitumen.present? ? product_path(@cutback_bitumen) : products_path) : products_path), class: "bitumen-product-link" do %>
-          View Products
-          <i class="fa-solid fa-arrow-right"></i>
+          <%= link_to (@cutback_bitumen ? product_path(@cutback_bitumen) : products_path), class: "bitumen-product-link" do %>
+            <%= @cutback_bitumen ? "Cutback grades" : "All products" %>
+            <i class="fa-solid fa-arrow-right"></i>
           <% end %>
         </article>
 
@@ -101,11 +100,11 @@
             <i class="fa-solid fa-water"></i>
           </div>
           <h3>Emulsion Bitumen</h3>
-          <p>Bitumen emulsion for surface dressing, maintenance, and cold mix applications.</p>
+          <p>Review CRS-1, CRS-2 and CSS-1 for road maintenance and surface treatments.</p>
           
-          <%= link_to (@emulsion_bitumen.present? ? (@emulsion_bitumen.present? ? product_path(@emulsion_bitumen) : products_path) : products_path), class: "bitumen-product-link" do %>
-          View Products
-          <i class="fa-solid fa-arrow-right"></i>
+          <%= link_to (@emulsion_bitumen ? product_path(@emulsion_bitumen) : products_path), class: "bitumen-product-link" do %>
+            <%= @emulsion_bitumen ? "Emulsion grades" : "All products" %>
+            <i class="fa-solid fa-arrow-right"></i>
           <% end %>
         </article>
 
@@ -177,15 +176,15 @@
             refining costs, and logistical expenses. Seasonal demands can also sway bitumen prices.</p>
           </div>
           <div class="bitumen-pricing-item">
-            <h4>How We Offer Competitive Prices</h4>
+            <h4>What to Include in a Quote Request</h4>
             <p>
-              Our sourcing network, market monitoring and logistics coordination help us provide competitive bitumen prices based on grade, quantity, packing method and destination.
+              Specify the grade, quantity and destination port. Review the <%= link_to "packing options", packings_path %>
+              and include your preferred delivery window for <%= link_to "shipment coordination", supply_chain_path %>.
             </p>
           </div>
           <div class="bitumen-pricing-item">
-            <h4>Our Pricing Strategy</h4>
-            <p>Our pricing strategy is transparent and tailored to meet diverse client needs. We offer various 
-            pricing models designed to accommodate project-specific requirements and budget constraints.</p>
+            <h4>How to Compare Quotes</h4>
+            <p>Compare prices per metric tonne for the same grade, packing and delivery terms. Check whether each quote includes freight to your destination.</p>
           </div>
         </div>
       </div>

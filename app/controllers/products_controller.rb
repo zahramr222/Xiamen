@@ -94,10 +94,10 @@ end
   { label: "Bitumen" }
   ]
 
-  page_title = "Bitumen Supplier & Exporter | Buy Bitumen"
+  page_title = "Bitumen Supplier & Exporter | Grades & Packing"
 
   page_description =
-  "Buy high-quality bitumen from Global Synergy, a reliable international bitumen supplier offering penetration, oxidized, cutback and emulsion bitumen at competitive prices."
+  "Compare penetration, oxidized, cutback and emulsion bitumen by application. Check grades and packing options before requesting an export quote."
 
   page_url = "#{request.base_url}#{request.path}"
 
