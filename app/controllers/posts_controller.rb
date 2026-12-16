@@ -238,11 +238,11 @@ class PostsController < ApplicationController
 
       score += 2 if candidate.post_type == post.post_type
 
-      [candidate, score]
+      [ candidate, score ]
     end
 
     ranked
-      .sort_by { |candidate, score| [-score, -candidate.id] }
+      .sort_by { |candidate, score| [ -score, -candidate.id ] }
       .first(limit)
       .map(&:first)
   end
