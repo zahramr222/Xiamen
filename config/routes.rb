@@ -48,7 +48,7 @@ Rails.application.routes.draw do
   get "/grades/n375", to: redirect("/products/carbon-black/carbon-black-n375", status: 301)
   get "/grades/n550", to: redirect("/products/carbon-black/carbon-black-n550", status: 301)
   get "/grades/n660", to: redirect("/products/carbon-black/carbon-black-n660", status: 301)
-  # END GSC VERIFIED GRADE REDIRECTS
+# END GSC VERIFIED GRADE REDIRECTS
 
 
 get "/up" => proc { [ 200, { "Content-Type" => "text/plain" }, [ "OK" ] ] }

@@ -34,6 +34,6 @@ class ProductPackingsController < PackingsController
 
     @product = product
     canonical_path = product_packing_path(product, packing)
-    return redirect_to canonical_path, status: :moved_permanently if request.path != canonical_path
+    redirect_to canonical_path, status: :moved_permanently if request.path != canonical_path
   end
 end
