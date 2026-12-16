@@ -27,7 +27,7 @@ data.each do |entry|
   record = Post.new(attributes)
   abort "INVALID #{slug}: #{record.errors.full_messages.join('; ')}" unless record.valid?
   records << record
-  puts "READY: #{slug} | #{html.length} chars | SHA256 #{Digest::SHA256.hexdigest(html)[0,12]}"
+  puts "READY: #{slug} | #{html.length} chars | SHA256 #{Digest::SHA256.hexdigest(html)[0, 12]}"
 end
 if apply
   # Atomic database creation: any failure rolls back the full batch.

@@ -19,7 +19,7 @@ class XiamenSeoReviewTest < ActionDispatch::IntegrationTest
       path = public_grade_path(grade)
       assert_equal "/products/emulsion-bitumen/#{grade.slug}", path
       route = Rails.application.routes.recognize_path(path)
-      assert_equal ["grades", "show", product.slug, grade.slug], route.values_at(:controller, :action, :product_id, :id)
+      assert_equal [ "grades", "show", product.slug, grade.slug ], route.values_at(:controller, :action, :product_id, :id)
     end
   end
 
@@ -34,7 +34,7 @@ class XiamenSeoReviewTest < ActionDispatch::IntegrationTest
   end
 
   test "guides are limited to the intended products and grade" do
-    [Product.new(slug: "rpo"), Product.new(slug: "base-oil"), Grade.new(slug: "base-oil-sn-500")].each do |record|
+    [ Product.new(slug: "rpo"), Product.new(slug: "base-oil"), Grade.new(slug: "base-oil-sn-500") ].each do |record|
       guide = BuyerGuide.for(record)
       assert_includes 80..160, guide.fetch(:description).length
       assert guide.fetch(:text).present?
@@ -67,7 +67,7 @@ class XiamenSeoReviewTest < ActionDispatch::IntegrationTest
     %w[/ /supply-chain /contact].each do |path|
       get path, params: { utm_source: "test" }
       assert_response :success
-      assert_select %Q{link[rel="canonical"][href="https://globalsynergy-co.org#{path}"]}, count: 1
+      assert_select %Q(link[rel="canonical"][href="https://globalsynergy-co.org#{path}"]), count: 1
       schemas = css_select('script[type="application/ld+json"]').map { |node| JSON.parse(node.text) }
       org = schemas.find { |schema| schema["@type"] == "Organization" }
       assert_equal "+971505128033", org.fetch("telephone")

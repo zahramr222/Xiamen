@@ -29,7 +29,7 @@ validates :post_type, inclusion: { in: POST_TYPES }
   # Scopes for related posts
   scope :by_category, ->(category) { where(post_type: category) }
   scope :except_post, ->(post) { where.not(id: post) }
-  
+
 
   # Method to get related posts
   def related_posts(limit: 3)

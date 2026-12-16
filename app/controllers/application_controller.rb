@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-
   before_action :redirect_www_to_apex, if: :www_host_request?
 
   private def www_host_request?
