@@ -1,0 +1,7 @@
+<% archived = report.slug.to_s.end_with?("-archive") %>
+<% date = report.publication_date.to_date %>
+<%# Historical reports can have conflicting publication days. Show month precision for archives. %>
+<%= tag.span(archived ? "Archived report" : "Market report", class: ("report-category" if featured)) %>
+<%= tag.time(date.strftime(archived ? "%b %Y" : "%b %d, %Y"),
+             datetime: archived ? date.strftime("%Y-%m") : date.iso8601,
+             class: ("report-date" if featured)) %>
