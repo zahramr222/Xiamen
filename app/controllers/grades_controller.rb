@@ -56,7 +56,7 @@
 
       @product = @grade.product
 
-      @breadcrumbs = [{ label: "Products", path: products_path }]
+      @breadcrumbs = [ { label: "Products", path: products_path } ]
       if @product
         @breadcrumbs << { label: @product.name, path: product_path(@product) }
       else
