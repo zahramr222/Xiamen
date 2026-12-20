@@ -15,6 +15,7 @@
   @footsoil     = Product.find_by(slug: "footsoil")
   @base_oil     = Product.find_by(slug: "base-oil")
   @rpo          = Product.find_by(slug: "rpo")
+  @other_products = Product.find_by(name: "Other Products")
 
   products_description =
     "Explore Global Synergy's range of bitumen and petroleum products, including penetration bitumen, oxidized bitumen, bitumen emulsion, cutback bitumen, base oil, paraffin wax and more."
@@ -94,10 +95,10 @@ end
   { label: "Bitumen" }
   ]
 
-  page_title = "Bitumen Supplier & Exporter | Buy Bitumen"
+  page_title = "Bitumen Supplier & Exporter | Grades & Packing"
 
   page_description =
-  "Buy high-quality bitumen from Global Synergy, a reliable international bitumen supplier offering penetration, oxidized, cutback and emulsion bitumen at competitive prices."
+  "Compare penetration, oxidized, cutback and emulsion bitumen by application. Check grades and packing options before requesting an export quote."
 
   page_url = "#{request.base_url}#{request.path}"
 

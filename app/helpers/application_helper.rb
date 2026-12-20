@@ -93,6 +93,26 @@ module ApplicationHelper
     post.publication_date&.strftime("%B %d, %Y")
   end
 
+  # Existing guides that link back to their product family, in reading order.
+  PRODUCT_GUIDES = {
+    "penetration-bitumen" => %w[
+      penetration-grade-bitumen-properties-grades-selection
+      penetration-bitumen-20-30-70-100-160-220-guide
+      bitumen-road-construction-applications
+    ],
+    "emulsion-bitumen" => %w[
+      crs-1-vs-crs-2-differences-applications-selection
+      bitumen-road-construction-applications
+      bitumen-waterproofing-membranes-coatings
+    ],
+    "cutback-bitumen" => %w[mc-30-mc-250-mc-3000-cutback-bitumen-guide],
+    "oxidized-bitumen" => %w[
+      bitumen-waterproofing-membranes-coatings
+      bitumen-roofing-systems-installation-maintenance
+    ],
+    "semi-refined-paraffin-wax" => %w[paraffin-wax-industrial-applications]
+  }.freeze
+
   def related_articles(
     source,
     limit: 3,
@@ -102,6 +122,12 @@ module ApplicationHelper
     posts: nil
   )
     related_posts = posts.nil? ? find_related_posts(source, limit) : posts
+
+    guide_slugs = PRODUCT_GUIDES[source.slug] if posts.nil? && source.is_a?(Product)
+    if guide_slugs && related_posts.blank?
+      related_posts = Post.articles.in_order_of(:slug, guide_slugs).limit(limit).to_a
+      return if related_posts.empty?
+    end
 
     articles_data = related_posts.map do |post|
       {
@@ -305,26 +331,12 @@ module ApplicationHelper
       .limit(limit)
   end
 
+  CONTENT_TAGS = %w[
+    p br strong b em i u ul ol li h2 h3 h4 h5 a blockquote
+    table thead tbody tr th td span div
+  ].freeze
+
   def safe_content_html(content)
-  sanitize(
-    content,
-    tags: %w[
-      p br
-      strong b em i u
-      ul ol li
-      h2 h3 h4 h5
-      a
-      blockquote
-      table thead tbody tr th td
-      span div
-    ],
-    attributes: %w[
-      href
-      title
-      target
-      rel
-      class
-    ]
-  )
-end
+    sanitize(content, tags: CONTENT_TAGS, attributes: %w[href title target rel class])
+  end
 end

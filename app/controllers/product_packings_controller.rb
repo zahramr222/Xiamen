@@ -7,10 +7,9 @@ class ProductPackingsController < PackingsController
     super
     return if performed?
 
-    # The packing record can be shared by different products. Keep a single
-    # canonical URL for search engines while showing the product-scoped URL
-    # to visitors who came from the product page.
-    set_meta_tags(canonical: packing_url(@packing))
+    # Share one packing URL across products while retaining the visitor's product trail.
+    public_url = packing_url(@packing)
+    set_meta_tags(canonical: public_url, og: { url: public_url })
 
     @breadcrumbs = [
       { label: "Products", path: products_path },

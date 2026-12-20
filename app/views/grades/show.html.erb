@@ -82,7 +82,9 @@
 
       <p class="product-show-subtitle">
         <%= @grade.try(:summary).presence ||
-            "High-quality #{@grade.name} supplied for industrial, road construction and infrastructure applications with reliable international delivery and flexible packing options." %>
+            @buyer_guide&.dig(:description).presence ||
+            @grade.try(:meta_description).presence ||
+            "Contact us about #{@grade.name} for your application." %>
       </p>
 
     </div>

@@ -19,25 +19,29 @@ class HomeController < ApplicationController
     products_by_name = Product.where(name: product_names).index_by(&:name)
     @products = product_names.filter_map { |name| products_by_name[name] }
 
-    home_description =
-      "Global Synergy is a trusted bitumen supplier and exporter offering high-quality bitumen, slack wax, paraffin wax and petroleum products with competitive prices and reliable worldwide supply."
+    preview_image = {
+      _: helpers.image_url("/images/bitumen.webp"),
+      alt: "Rows of black drums beside bitumen storage tanks"
+    }
 
     set_meta_tags(
       title: "Bitumen Supplier & Exporter",
-      description: home_description,
+      description: "Global Synergy is a bitumen supplier and exporter. Compare grades and packing options, explore base oil and waxes, or request a quote.",
 
       og: {
-        title: "Global Bitumen Supplier & Exporter | Global Synergy",
-        description: home_description,
+        title: :full_title,
+        description: :description,
+        image: preview_image,
         type: "website",
-        url: "#{request.base_url}#{request.path}",
-        site_name: "Global Synergy"
+        url: :canonical,
+        site_name: :site
       },
 
       twitter: {
         card: "summary_large_image",
-        title: "Global Bitumen Supplier & Exporter | Global Synergy",
-        description: home_description
+        title: :full_title,
+        description: :description,
+        image: preview_image
       }
     )
   end
