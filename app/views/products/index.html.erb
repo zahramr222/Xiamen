@@ -310,16 +310,23 @@
 
       <h3>Other Products</h3>
 
+      <% grades = @other_products&.grades.to_a.index_by(&:slug) %>
+      <% featured = grades.values_at("sulphur", "caustic-soda", "grease").compact %>
       <p>
-        Explore additional petroleum and industrial products supplied for international markets.
+        <% if featured.any? %>
+          View specifications for <%= to_sentence(featured.map { |grade|
+            link_to grade.name, public_grade_path(grade, @other_products), class: "other-product-link"
+          }) %>.
+        <% else %>
+          Explore additional petroleum and industrial products supplied for international markets.
+        <% end %>
       </p>
 
-      <%= link_to (Product.find_by(name: "Other Products")&.then { |product| product_path(product) } || products_path),
-      class: "other-product-link" do %>
-
-        Learn More
-        <i class="fa-solid fa-arrow-right"></i>
-
+      <% if @other_products %>
+        <%= link_to product_path(@other_products), class: "other-product-link" do %>
+          Learn More
+          <i class="fa-solid fa-arrow-right"></i>
+        <% end %>
       <% end %>
 
     </article>

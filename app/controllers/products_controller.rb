@@ -15,6 +15,7 @@
   @footsoil     = Product.find_by(slug: "footsoil")
   @base_oil     = Product.find_by(slug: "base-oil")
   @rpo          = Product.find_by(slug: "rpo")
+  @other_products = Product.find_by(name: "Other Products")
 
   products_description =
     "Explore Global Synergy's range of bitumen and petroleum products, including penetration bitumen, oxidized bitumen, bitumen emulsion, cutback bitumen, base oil, paraffin wax and more."
