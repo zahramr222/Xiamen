@@ -141,20 +141,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const offices = [
                 {
-                    name: "Tehran",
-                    country: "Iran",
-                    lat: 35.6892,
-                    lng: 51.3890,
-                    labelOffset: [-42, -16]
-                },
-                {
-                    name: "Bandar Abbas",
-                    country: "Iran",
-                    lat: 27.1832,
-                    lng: 56.2666,
-                    labelOffset: [12, 16]
-                },
-                {
                     name: "Dubai",
                     country: "UAE",
                     lat: 25.2048,
