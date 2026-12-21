@@ -69,9 +69,10 @@
               <p><%= link_to "Review SN500 base oil specifications", product_grade_path(@product, sn500) %></p>
             <% end %>
           <% end %>
-          <% if @product.try(:supply_capacity).present? %>
+          <% capacity = @product.try(:supply_capacity) %>
+          <% if capacity.present? %>
             <div class="product-show-supply">
-              <span class="supply-badge">Supply Capacity: <%= @product.supply_capacity %> MT / Month</span>
+              <span class="supply-badge">Supply Capacity: <%= capacity %> MT / Month</span>
             </div>
           <% end %>
         </div>
@@ -101,8 +102,20 @@
         <span class="product-stat-label">Available Grades</span>
       </div>
       <div class="product-stat-item">
-        <span class="product-stat-number"><%= @product.try(:supply_capacity) || "30,000+" %></span>
-        <span class="product-stat-label">MT / Month Supply</span>
+        <% if capacity.present? %>
+          <span class="product-stat-number"><%= capacity %></span>
+          <span class="product-stat-label">MT / Month Supply</span>
+        <% elsif @packings.present? %>
+          <%= link_to "#packings" do %>
+            <span class="product-stat-number"><%= @packings.size %></span>
+            <span class="product-stat-label"><%= "Packing Option".pluralize(@packings.size) %></span>
+          <% end %>
+        <% else %>
+          <%= link_to inquiry_path do %>
+            <span class="product-stat-number">Ask</span>
+            <span class="product-stat-label">Supply Capacity</span>
+          <% end %>
+        <% end %>
       </div>
       <div class="product-stat-item">
         <span class="product-stat-number">60+</span>
