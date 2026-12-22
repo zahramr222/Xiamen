@@ -140,6 +140,8 @@ class PostsController < ApplicationController
 
     if @post
       redirect_to post_path(@post), status: :moved_permanently
+    elsif action_name == "show" && request.path == "/posts/bitumen-applications"
+      redirect_to bitumen_products_path(anchor: "applications"), status: :moved_permanently
     elsif params[:id].to_s.match?(/\A\d+\z/)
       @post = Post.find_by(id: params[:id])
 
