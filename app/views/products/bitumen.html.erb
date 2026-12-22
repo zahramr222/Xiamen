@@ -38,7 +38,7 @@
     </section>
 
     <!-- Product Categories -->
-    <section class="bitumen-products">
+    <section class="bitumen-products" id="applications">
       <div class="bitumen-products-header">
         <span class="section-label">
           <span class="section-label-line"></span>
@@ -50,6 +50,14 @@
           preferred choice for road constructors and industrial companies worldwide.
         </p>
       </div>
+
+      <% guides = bitumen_application_links %>
+      <% if guides.any? %>
+        <nav class="bitumen-products-header" aria-label="Bitumen application guides">
+          <strong>Bitumen applications</strong>
+          <p><%= safe_join(guides, " · ") %></p>
+        </nav>
+      <% end %>
 
       <div class="bitumen-products-grid">
         
