@@ -76,6 +76,9 @@
       <% else %>
         <p class="text-muted">No content available.</p>
       <% end %>
+      <% if (grade_link = article_grade_link(@post)) %>
+        <p>Grade reference · <%= grade_link %></p>
+      <% end %>
     </div>
   </div>
 
