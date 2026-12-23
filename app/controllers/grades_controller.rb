@@ -56,11 +56,9 @@
 
       @product = @grade.product
 
-      @breadcrumbs = [{ label: "Products", path: products_path }]
-      if @product
+      @breadcrumbs = [ { label: "Products", path: products_path } ]
+      if @product&.name.present?
         @breadcrumbs << { label: @product.name, path: product_path(@product) }
-      else
-        @breadcrumbs << { label: "Grades", path: grades_path }
       end
       @breadcrumbs << { label: @grade.name }
     end
