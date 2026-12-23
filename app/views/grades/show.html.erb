@@ -129,7 +129,7 @@
         <% end %>
 
         <% if @product&.name.present? %>
-          <p><%= link_to "View all #{@product.name} grades", product_path(@product, anchor: "grades") %></p>
+          <p><%= link_to "View all #{@product.name} grades", product_path(@product, anchor: "grades"), class: "text-decoration-underline" %></p>
         <% end %>
 
       </div>
