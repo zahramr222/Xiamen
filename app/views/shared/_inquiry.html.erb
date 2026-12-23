@@ -3,11 +3,14 @@
   <div>
     <span class="grade-section-label">NEED MORE INFORMATION?</span>
     <h2>Talk to our sales team.</h2>
-    <p>If you have any inquiries, fill out the form below or keep in touch with us by WhatsApp. We will contact you within 12 hours.</p>
+    <p>
+      For a product inquiry, include the grade, packing type and destination port.
+      For general questions, <%= link_to "contact us", contact_path, class: "text-decoration-underline" %>.
+    </p>
   </div>
 
-  <%= link_to contact_path, class: "grade-inquiry-button" do %>
-  Contact Sales
-  <i class="fa-solid fa-arrow-right"></i>
+  <%= link_to inquiry_path, class: "grade-inquiry-button" do %>
+    Send a product inquiry
+    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
   <% end %>
 </section>
