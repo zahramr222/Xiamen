@@ -183,7 +183,22 @@ class PostsController < ApplicationController
     end
   end
 
+  # These comparisons share generic title words across unrelated product families.
+  TECHNICAL_GUIDES = {
+    "crs-1-vs-crs-2-differences-applications-selection" => %w[bitumen-road-construction-applications],
+    "bitumen-road-construction-applications" => %w[
+      crs-1-vs-crs-2-differences-applications-selection
+      penetration-grade-bitumen-properties-grades-selection
+    ],
+    "rubber-process-oil-rpo-types-applications" => %w[tdae-dae-mes-trae-rubber-process-oils-guide],
+    "tdae-dae-mes-trae-rubber-process-oils-guide" => %w[rubber-process-oil-rpo-types-applications]
+  }.freeze
+
   def find_related_posts(post, limit: 3)
+    if (guides = TECHNICAL_GUIDES[post.slug])
+      return Post.articles.in_order_of(:slug, guides).limit(limit).to_a
+    end
+
     generic_tags = %w[
       articles applications reports news
       industry products petroleum
