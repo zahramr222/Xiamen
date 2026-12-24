@@ -256,7 +256,7 @@
                 <div class="product-packing-actions">
                   <%= link_to product_packing_path(@product, packing), class: "product-packing-link" do %>
                     <i class="fa-solid fa-box"></i>
-                    View Packing Details
+                    <%= packing_details_label(packing.name) %>
                     <i class="fa-solid fa-arrow-right"></i>
                   <% end %>
                 </div>
