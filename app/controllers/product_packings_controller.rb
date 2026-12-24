@@ -15,7 +15,7 @@ class ProductPackingsController < PackingsController
     @breadcrumbs = [
       { label: "Products", path: products_path },
       { label: @product.name, path: product_path(@product) },
-      { label: @packing.name }
+      { label: @packing.name, path: packing_path(@packing) }
     ]
 
     render template: "packings/show"
