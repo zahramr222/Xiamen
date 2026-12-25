@@ -51,13 +51,23 @@ class GradeSpecificationHeadersTest < ActionView::TestCase
   end
 
   test "text, links and comparisons survive normal content filtering" do
-    show_specification('<p onclick="bad()">A &amp; B <a href="/contact">Ask</a></p>' +
+    show_specification('<p scope="row" onclick="bad()">A &amp; B <a href="/contact">Ask</a></p>' +
       table(%w[Characteristic Unit Value], [ "Sieve", "%", "&lt;1" ]))
 
-    assert_select "p[onclick]", count: 0
+    assert_select "p[onclick], p[scope]", count: 0
     assert_select 'p a[href="/contact"]', text: "Ask"
     assert_select "tbody th[scope=row]", text: "Sieve"
     assert_select "td.gs-value", text: "<1"
+  end
+
+  test "the grade renderer preserves the same content as the shared filter" do
+    source = '<h3>Grade &amp; test</h3><p><strong>Example</strong> <a href="/contact">Ask</a></p>' +
+      table(%w[Property Unit Value], [ "Temperature", "°C", "60–62" ])
+    output = Nokogiri::HTML5.fragment(view.grade_specification_html(source))
+    output.css("th").remove_attr("scope")
+    output.css("tbody th").each { |cell| cell.name = "td" }
+
+    assert_equal Nokogiri::HTML5.fragment(view.send(:safe_content_html, source)).to_html, output.to_html
   end
 
   private

@@ -1,5 +1,9 @@
 module SpecificationsHelper
   ROW_LABELS = [ "Property", "Characteristic", "Grade", "Code", "Thickener", "MC Designation", "RC Designation" ].freeze
+  SPECIFICATION_TAGS = %w[
+    p br strong b em i u ul ol li h2 h3 h4 h5 a blockquote
+    table thead tbody tr th td span div
+  ].freeze
 
   def grade_specification_html(content)
     fragment = Nokogiri::HTML5.fragment(content.to_s)
@@ -8,7 +12,8 @@ module SpecificationsHelper
 
     fragment.css("[scope]").remove_attr("scope")
     tables.each { |table| mark_specification_headers(table) }
-    safe_content_html(fragment.to_html, table_scopes: true)
+    # Keep generated scope attributes local to specifications.
+    sanitize(fragment.to_html, tags: SPECIFICATION_TAGS, attributes: %w[href title target rel class scope])
   end
 
   private
