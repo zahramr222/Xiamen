@@ -16512,6 +16512,11 @@ th {
   border-bottom: 3px solid var(--gs-gold);
 }
 
+.gs-spec tbody th[scope="row"] {
+  font-weight: inherit;
+}
+
+.gs-spec tbody th[scope="row"],
 .gs-spec tbody td {
   border-bottom: 1px solid var(--gs-border);
 }
@@ -16520,6 +16525,7 @@ th {
   background: #f6f8fb;
 }
 
+.gs-spec tbody tr:last-child th[scope="row"],
 .gs-spec tbody tr:last-child td {
   border-bottom: 0;
 }

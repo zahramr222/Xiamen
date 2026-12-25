@@ -10,7 +10,7 @@
 
     <% grade.specifications.each do |spec| %>
       <% if spec.content.present? %>
-        <%= safe_content_html(spec.content) %>
+        <%= grade_specification_html(spec.content) %>
       <% end %>
     <% end %>
   </section>

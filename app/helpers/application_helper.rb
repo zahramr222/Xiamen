@@ -305,7 +305,7 @@ module ApplicationHelper
       .limit(limit)
   end
 
-  def safe_content_html(content)
+  def safe_content_html(content, table_scopes: false)
   sanitize(
     content,
     tags: %w[
@@ -324,7 +324,7 @@ module ApplicationHelper
       target
       rel
       class
-    ]
+    ] + (table_scopes ? %w[scope] : [])
   )
 end
 end
