@@ -453,9 +453,15 @@
           </h2>
 
           <p>
-            Discover our complete range of packing solutions for
-            bitumen and petroleum products, designed for safe handling,
-            storage and international transportation.
+            <% alternative = @packing.bitumen_alternative unless @product %>
+            <% if alternative&.name.present? %>
+              Compare with <%= link_to "#{alternative.name} for bitumen transport", packing_path(alternative) %>.
+              Check the grade and unloading requirements before choosing a shipping method.
+            <% else %>
+              Discover our complete range of packing solutions for
+              bitumen and petroleum products, designed for safe handling,
+              storage and international transportation.
+            <% end %>
           </p>
 
         </div>

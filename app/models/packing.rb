@@ -14,6 +14,18 @@ class Packing < ApplicationRecord
 
   has_one_attached :image
 
+  BITUMEN_ALTERNATIVES = {
+    "bitutainer" => "bulk",
+    "bulk" => "bitutainer",
+    "jumbo-bags" => "new-steel-drums",
+    "new-steel-drums" => "jumbo-bags"
+  }.freeze
+
+  def bitumen_alternative
+    target = BITUMEN_ALTERNATIVES[slug]
+    Packing.find_by(slug: target) if target
+  end
+
   private
 
   def normalize_slug
