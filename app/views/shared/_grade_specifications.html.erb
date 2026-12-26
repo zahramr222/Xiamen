@@ -6,6 +6,11 @@
         TECHNICAL DATA
       </span>
       <h2>Technical <span>Specifications</span></h2>
+      <% if (other = grade.comparison_grade) %>
+        <p><%= link_to "Compare specifications with #{other.name}",
+                       product_grade_path(grade.product, other, anchor: "specification"),
+                       class: "text-decoration-underline" %></p>
+      <% end %>
     </div>
 
     <% grade.specifications.each do |spec| %>
