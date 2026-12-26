@@ -140,7 +140,7 @@
               </div>
               <div class="product-grade-content">
                 <h3><%= grade.name %></h3>
-                <p><%= grade.try(:summary) || "Premium quality #{grade.name} for industrial applications." %></p>
+                <p><%= grade_card_description(grade) %></p>
                 <div class="product-grade-meta">
                   <span class="product-grade-tag">
                     <i class="fa-solid fa-check-circle"></i>
