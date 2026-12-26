@@ -7,4 +7,12 @@ module GradeLinksHelper
 
     product_grade_path(product, grade)
   end
+
+  def grade_card_description(grade)
+    description = grade.try(:summary).presence ||
+      BuyerGuide.for(grade)&.dig(:description).presence ||
+      grade.meta_description
+
+    product_plain_text(description).presence || "View details for #{grade.name}."
+  end
 end
