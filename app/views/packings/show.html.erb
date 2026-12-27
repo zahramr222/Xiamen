@@ -488,8 +488,9 @@
 
   <% content_for(:right_sidebar) do %>
 
-  <%= related_articles(
+  <%= related_packing_articles(
     @packing,
+    product: @product,
     label: "INSIGHTS",
     title: "Related Articles",
     description: "Latest insights related to #{@packing.name}, packing methods, handling and supply."
