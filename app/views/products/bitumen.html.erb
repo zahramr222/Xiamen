@@ -110,6 +110,14 @@
         </article>
 
       </div>
+
+      <% links = bitumen_specification_links(@oxidized_bitumen, @penetration_bitumen, @cutback_bitumen, @emulsion_bitumen) %>
+      <% if links.any? %>
+        <p class="bitumen-grade-specifications mt-4 mb-0">
+          <strong>Grade specifications</strong><br>
+          <%= safe_join(links, " · ") %>
+        </p>
+      <% end %>
     </section>
 
     <!-- Why Choose Us / Benefits -->
