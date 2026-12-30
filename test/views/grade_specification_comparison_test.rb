@@ -1,8 +1,9 @@
 require "test_helper"
 
-class BitumenSpecificationComparisonTest < ActionView::TestCase
+class GradeSpecificationComparisonTest < ActionView::TestCase
   [
     %w[oxidized-bitumen oxidized-bitumen-95-25 oxidized-bitumen-85-25],
+    %w[semi-refined-paraffin-wax standard-paraffin-wax unbleached-paraffin-wax],
     %w[cutback-bitumen cutback-bitumen-rapid-curing cutback-bitumen-medium-curing]
   ].each do |family, first, second|
     [ [ first, second ], [ second, first ] ].each do |source, target|
@@ -14,6 +15,11 @@ class BitumenSpecificationComparisonTest < ActionView::TestCase
         assert_select "#specification table", count: 1
       end
     end
+  end
+
+  test "the oil content page stays outside the wax comparison" do
+    show_specs("semi-refined-paraffin-wax", "1-to-3-oil-content", "standard-paraffin-wax")
+    assert_select "#specification a", count: 0
   end
 
   test "another family cannot produce a link for a reused slug" do

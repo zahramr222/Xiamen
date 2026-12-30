@@ -19,6 +19,7 @@ class Grade < ApplicationRecord
 
   SPECIFICATION_PAIRS = {
     "oxidized-bitumen" => %w[oxidized-bitumen-95-25 oxidized-bitumen-85-25],
+    "semi-refined-paraffin-wax" => %w[standard-paraffin-wax unbleached-paraffin-wax],
     "cutback-bitumen" => %w[cutback-bitumen-rapid-curing cutback-bitumen-medium-curing]
   }.freeze
 
