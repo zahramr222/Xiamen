@@ -1,6 +1,6 @@
 require "test_helper"
 
-class WaxCartonGradeLinksTest < ActionView::TestCase
+class PackingGradeLinksTest < ActionView::TestCase
   setup do
     @wax = Product.new(id: -1, slug: "semi-refined-paraffin-wax", name: "Semi-Refined Paraffin Wax")
     @standard = Grade.new(id: -1, product: @wax, slug: "standard-paraffin-wax", name: "Standard Paraffin Wax")
@@ -28,10 +28,41 @@ class WaxCartonGradeLinksTest < ActionView::TestCase
     assert_select ".packing-grade-specifications", count: 0
   end
 
-  test "other packings keep their existing navigation" do
+  test "bulk packing does not inherit carton grade links" do
     show_packing([ @standard ], slug: "bulk")
     assert_select ".packing-grade-specifications", count: 0
     assert_select "#products .product-grade-card", count: 1
+  end
+
+  %w[new-steel-drums jumbo-bags bulk bitutainer].each do |slug|
+    test "#{slug} links to its three paving grade tables and keeps both family cards" do
+      grades = paving_grades
+      show_packing([ @standard, *grades.reverse ], slug: slug)
+      assert_select "#products .product-grade-card", count: 2
+      assert_select "#products .packing-grade-specifications a", count: 3
+      grades.each do |grade|
+        assert_select "#products a[href='/products/penetration-bitumen/#{grade.slug}#specification']", text: grade.name
+      end
+    end
+  end
+
+  test "a penetration product page links only to associated grades with specifications" do
+    first, second, third = paving_grades
+    @product = first.product
+    show_packing([ first, second, second ], slug: "jumbo-bags",
+      data: [ [ first.id, " " ], [ second.id, "Table" ], [ third.id, "Other packing" ] ])
+    assert_select ".packing-grade-specifications a", count: 1, text: second.name
+  end
+
+  test "another product using the same drums does not gain paving links" do
+    @product = @wax
+    show_packing([ @standard, *paving_grades ], slug: "new-steel-drums")
+    assert_select ".packing-grade-specifications", count: 0
+  end
+
+  test "a packing outside the selected formats has no extra links" do
+    show_packing(paving_grades, slug: "flexitank")
+    assert_select ".packing-grade-specifications", count: 0
   end
 
   test "unrelated, unnamed and redirected grades do not become links" do
@@ -45,6 +76,14 @@ class WaxCartonGradeLinksTest < ActionView::TestCase
   end
 
   private
+
+  def paving_grades
+    family = Product.new(id: -2, slug: "penetration-bitumen", name: "Penetration Bitumen")
+    %w[40-50 60-70 80-100].map.with_index do |code, i|
+      Grade.new(id: -4 - i, product: family, slug: "bitumen-penetration-#{code}",
+        name: "Bitumen Penetration #{code.tr('-', '/')}")
+    end
+  end
 
   def show_packing(grades, slug: "paraffin-wax-carton", data: nil)
     @packing = Packing.new(name: slug.titleize, slug: slug)

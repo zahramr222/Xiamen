@@ -363,7 +363,7 @@
 
       </div>
 
-      <% links = wax_carton_grade_links(@packing, @grades) %>
+      <% links = packing_grade_links(@packing, @grades, product: @product) %>
       <% if links.any? %>
         <p class="packing-grade-specifications mt-4 mb-0">
           <strong>Grade specifications</strong><br>
