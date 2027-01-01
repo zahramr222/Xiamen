@@ -363,6 +363,14 @@
 
       </div>
 
+      <% links = packing_grade_links(@packing, @grades, product: @product) %>
+      <% if links.any? %>
+        <p class="packing-grade-specifications mt-4 mb-0">
+          <strong>Grade specifications</strong><br>
+          <%= safe_join(links, " · ") %>
+        </p>
+      <% end %>
+
     </section>
 
   <% end %>
