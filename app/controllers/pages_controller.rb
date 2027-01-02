@@ -48,6 +48,9 @@ class PagesController < ApplicationController
   # =====================================================
 
   def supply_chain
+    @packing_options = { "new-steel-drums" => "New Steel Drums", "jumbo-bags" => "Jumbo Bags" }
+    @packing_slugs = Packing.where(slug: @packing_options.keys).pluck(:slug)
+
     page_title = "Bitumen Supply Chain & Export Logistics"
 
     page_description =
