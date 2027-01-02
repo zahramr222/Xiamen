@@ -25,7 +25,7 @@
 
 <% content_for(:page_title, "Bitumen Supply Chain & Export Logistics | Global Synergy") %>
 
-<main class="supply-page container">
+<div class="supply-page container">
 
   <!-- HERO -->
   <section class="supply-hero">
@@ -134,8 +134,13 @@
       </p>
 
       <div class="supply-packaging__options">
-        <div><i class="fa-solid fa-circle-check"></i> New Steel Drums</div>
-        <div><i class="fa-solid fa-circle-check"></i> Jumbo Bags</div>
+        <% @packing_options.each do |slug, label| %>
+          <div>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <%= link_to_if @packing_slugs.include?(slug), label, packing_path(slug),
+                class: "text-decoration-underline" %>
+          </div>
+        <% end %>
       </div>
 
       <p class="supply-packaging__note">
@@ -195,4 +200,4 @@
         class: "supply-btn supply-btn--gold" %>
   </section>
 
-</main>
+</div>
